@@ -40,6 +40,6 @@ jobs:
         run: |
           git config user.name "trust-edge-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add 24x7_STATE.json 24x7_HISTORY.md docs/index.html
+          git add 24x7_STATE.json 24x7_HISTORY.md TRUST_EDGE_FINAL_SUBMISSION.md docs/index.html docs/final_pitch_pack.html
           git diff --cached --quiet || git commit -m "24/7 update $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
