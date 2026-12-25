@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Trust-Edge V3 · Interactive 3D Concept</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#060c18;color:#eef5ff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px;z-index:2}
+  .badge{pointer-events:auto;background:rgba(10,18,34,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.25);border-radius:14px;padding:10px 13px}
+  .badge h1{margin:0;font-size:15px;color:#ff7a3d;letter-spacing:-.01em}
+  .badge p{margin:2px 0 0;font-size:11px;color:#9bb3cc}
+  .back{pointer-events:auto;text-decoration:none;color:#dbeafe;background:rgba(10,18,34,.78);border:1px solid rgba(125,211,252,.25);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700}
+  .controls{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:2}
+  button{border:1px solid rgba(125,211,252,.28);background:rgba(13,24,44,.86);backdrop-filter:blur(12px);color:#eef5ff;border-radius:12px;padding:10px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+  button.on{background:#ff7a3d;border-color:#ff9a62;color:#fff}
+  #info{position:fixed;left:12px;right:12px;bottom:72px;margin:0 auto;max-width:440px;background:rgba(8,15,30,.9);border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:11px 14px;font-size:12px;line-height:1.4;display:none;z-index:3}
+  #info b{color:#7dd3fc;display:block;font-size:13px;margin-bottom:3px}
+  .note{position:fixed;bottom:max(54px,calc(env(safe-area-inset-bottom) + 46px));left:0;right:0;text-align:center;font-size:10px;color:#8fa6bf;pointer-events:none;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Trust-Edge V3 interactive 3D pentagonal concept"></canvas>
+<div class="hud">
+  <div class="badge">
+    <h1>Trust-Edge V3 · 3D Concept</h1>
+    <p>Pentagonal Helios–Crystal · Drag to orbit · Pinch/scroll to zoom</p>
+  </div>
+  <a class="back" href="index.html">← Galaxy HQ</a>
+</div>
+<div id="info"></div>
+<div class="note">Concept render only · Ø222 mm neck heat leak untested · Not certified for vaccine storage</div>
+<div class="controls">
+  <button id="btnExplode">Explode View</button>
+  <button id="btnCut">Cutaway</button>
+  <button id="btnSpin" class="on">Auto-Spin</button>
+  <button id="btnReset">Reset</button>
+</div>
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+import { OrbitControls } from 'https://unpkg.com/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x060c18, 1);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x060c18, 7, 18);
+
+const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 50);
+camera.position.set(2.8, 2.1, 3.6);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.minDistance = 1.6;
+controls.maxDistance = 8.5;
+controls.target.set(0, 0.15, 0);
+
+// Lighting
+scene.add(new THREE.HemisphereLight(0xcbe8ff, 0x162436, 1.0));
+const key = new THREE.DirectionalLight(0xffffff, 1.8);
+key.position.set(4, 6, 4);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x38bdf8, 0.9);
+rim.position.set(-4, 2, -3);
+scene.add(rim);
+const warm = new THREE.PointLight(0xff7a3d, 0.8, 10);
+warm.position.set(0, 2.4, 2.2);
+scene.add(warm);
+
+// Floor grid ring
+const grid = new THREE.GridHelper(6, 12, 0x1e3a52, 0x102030);
+grid.position.y = -1.05;
+scene.add(grid);
+
+// Helpers
+const parts = [];
+const register = (mesh, label, desc, explodeY = 0, explodeX = 0) => {
+  mesh.userData = { label, desc, basePos: mesh.position.clone(), explodeY, explodeX };
+  scene.add(mesh);
+  parts.push(mesh);
+  return mesh;
+};
+
+// 1. Pentagonal radiative shell (BaSO4 + flax composite, 146.5 mm apothem)
+const shellShape = new THREE.Shape();
+const R = 1.05;
+for (let i = 0; i < 5; i++) {
+  const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+  const x = Math.cos(a) * R, y = Math.sin(a) * R;
+  if (i === 0) shellShape.moveTo(x, y); else shellShape.lineTo(x, y);
+}
+shellShape.closePath();
+const shellGeo = new THREE.ExtrudeGeometry(shellShape, { depth: 1.75, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
+shellGeo.rotateX(Math.PI / 2);
+shellGeo.translate(0, 0.82, 0);
+const shellMat = new THREE.MeshStandardMaterial({ color: 0xf4f5ef, roughness: 0.36, metalness: 0.05, transparent: true, opacity: 1 });
+const shell = register(new THREE.Mesh(shellGeo, shellMat), 'Pentagonal Radiative Shell', 'BaSO4 white coating + flax composite · 146.5 mm apothem · 5 flat faces.', -0.55, 0);
+
+// 2. Dark bottom & rim EPP collars (15 mm min impact protection)
+const botCollar = register(
+  new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.12, 0.16, 5), new THREE.MeshStandardMaterial({ color: 0x0e1c26, roughness: 0.72 })),
+  'Impact Collar (Foot)', 'Replaceable dark rim & foot collar protecting 15 mm minimum EPP.', -0.98, 0
+);
+botCollar.position.y = -0.96;
+botCollar.rotation.y = Math.PI / 5;
+
+// 3. Double-wall 304 SS Vacuum Jacket (inner cylinder)
+const vacMat = new THREE.MeshStandardMaterial({ color: 0xc8d4de, roughness: 0.25, metalness: 0.88, transparent: true, opacity: 1 });
+const vac = register(new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.76, 1.48, 36, 1, true), vacMat),
+  'Vacuum Jacket (304 SS)', 'Concentric evacuated stainless walls + 5 illustrative MLI reflective layers. Needs weld & buckling tests.', 0, 0);
+vac.position.y = -0.02;
+
+// 4. CrodaTherm 5 PCM Thermal Sleeve (teal ring)
+const pcm = register(new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.28, 36), new THREE.MeshStandardMaterial({ color: 0x00aba5, roughness: 0.28, metalness: 0.2, transparent: true, opacity: 0.92 })),
+  'Thermal Sleeve (PCM)', 'CrodaTherm 5 + expanded graphite · 3.71 kg at assumed 175 kJ/kg (untested holdover).', 0.45, 0);
+pcm.position.y = -0.08;
+
+// 5. Payload Cavity & 3-tier Vial Basket (3 × 19 dummy vials)
+const basketGroup = new THREE.Group();
+for (let tier = 0; tier < 3; tier++) {
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.03, 6), new THREE.MeshStandardMaterial({ color: 0x9fb0bd, metalness: 0.7, roughness: 0.35 }));
+  plate.position.y = -0.42 + tier * 0.34;
+  basketGroup.add(plate);
+  const vialMat = new THREE.MeshStandardMaterial({ color: 0x8cdbd9, roughness: 0.15, metalness: 0.1 });
+  for (let v = 0; v < 7; v++) {
+    const a = (v / 6) * Math.PI * 2;
+    const rad = v === 6 ? 0 : 0.28;
+    const vial = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.22, 12), vialMat);
+    vial.position.set(Math.cos(a) * rad, -0.3 + tier * 0.34, Math.sin(a) * rad);
+    basketGroup.add(vial);
+  }
+}
+register(basketGroup, '3-Tier Vial Basket', 'Ø165 × 235 mm clear cavity (5.02 L gross) · Illustrative dummy vials only.', 1.32, 0);
+
+// 6. Ø222 mm Service Neck & Bayonet Seals (orange rings)
+const seal = register(new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.045, 16, 48), new THREE.MeshStandardMaterial({ color: 0xff5917, roughness: 0.32 })),
+  'Ø222 mm Full-Bore Neck & Twin Seals', 'Wider opening allows top extraction; requires recalculated heat-leak testing.', 0.85, 0);
+seal.rotation.x = Math.PI / 2;
+seal.position.y = 0.82;
+
+// 7. 70 mm Insulated Plug + Lid + Solar Roof (100×100 mm)
+const lidGroup = new THREE.Group();
+const plug = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.22, 32), new THREE.MeshStandardMaterial({ color: 0xd2dcde, roughness: 0.75 }));
+plug.position.y = 0.94;
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.08, 0.18, 5), new THREE.MeshStandardMaterial({ color: 0x0e1c26, roughness: 0.5 }));
+cap.rotation.y = Math.PI / 5;
+cap.position.y = 1.08;
+const pv = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.04, 0.68), new THREE.MeshStandardMaterial({ color: 0x12385c, roughness: 0.18, metalness: 0.6 }));
+pv.position.y = 1.19;
+const badge = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.03), new THREE.MeshStandardMaterial({ color: 0xf7f8f3, roughness: 0.4 }));
+badge.position.set(0, 0.35, 0.92);
+lidGroup.add(plug, cap, pv, badge);
+register(lidGroup, 'Insulated Plug + Solar Roof', '70 mm plug · quarter-turn bayonet · 100×100 mm PV powers electronics ONLY (LTO + Pt1000 + PUF logger).', 1.85, 0);
+
+// 8. Twin Recessed Side Grips
+[-1, 1].forEach((s) => {
+  const grip = register(new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.24), new THREE.MeshStandardMaterial({ color: 0xc6d1da, metalness: 0.85, roughness: 0.25 })),
+    'Carry Grip (Stainless)', 'Recessed side fittings keep roof clear for solar panel. Requires drop & fatigue testing.', 0, s * 0.6);
+  grip.position.set(s * 0.96, 0.18, 0);
+});
+
+// UI State
+let exploded = false, cutaway = false, autoSpin = true;
+const info = document.getElementById('info');
+document.getElementById('btnExplode').onclick = (e) => { exploded = !exploded; e.target.classList.toggle('on', exploded); };
+document.getElementById('btnCut').onclick = (e) => {
+  cutaway = !cutaway;
+  e.target.classList.toggle('on', cutaway);
+  shellMat.opacity = cutaway ? 0.22 : 1;
+  vacMat.opacity = cutaway ? 0.3 : 1;
+  pcm.material.opacity = cutaway ? 0.55 : 0.92;
+};
+document.getElementById('btnSpin').onclick = (e) => { autoSpin = !autoSpin; e.target.classList.toggle('on', autoSpin); };
+document.getElementById('btnReset').onclick = () => {
+  exploded = false; cutaway = false; autoSpin = true;
+  document.getElementById('btnExplode').classList.remove('on');
+  document.getElementById('btnCut').classList.remove('on');
+  document.getElementById('btnSpin').classList.add('on');
+  shellMat.opacity = 1; vacMat.opacity = 1; pcm.material.opacity = 0.92;
+  camera.position.set(2.8, 2.1, 3.6); controls.target.set(0, 0.15, 0);
+  info.style.display = 'none';
+};
+
+// Tap to inspect
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let downPos = null;
+canvas.addEventListener('pointerdown', (e) => { downPos = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!downPos || Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 6) return;
+  ptr.x = (e.clientX / window.innerWidth) * 2 - 1;
+  ptr.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(parts, true);
+  if (!hits.length) { info.style.display = 'none'; return; }
+  let obj = hits[0].object;
+  while (obj && !obj.userData.label) obj = obj.parent;
+  if (!obj) return;
+  info.innerHTML = '<b>' + obj.userData.label + '</b>' + obj.userData.desc;
+  info.style.display = 'block';
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.autoRotate = autoSpin;
+  controls.autoRotateSpeed = 0.9;
+  const k = 0.08;
+  for (const p of parts) {
+    const tx = p.userData.basePos.x + (exploded ? p.userData.explodeX : 0);
+    const ty = p.userData.basePos.y + (exploded ? p.userData.explodeY : 0);
+    p.position.x += (tx - p.position.x) * k;
+    p.position.y += (ty - p.position.y) * k;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
