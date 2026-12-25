@@ -98,6 +98,29 @@ def call_gemini(api_key: str, model: str, prompt: str) -> str:
         return data["candidates"][0]["content"]["parts"][0]["text"].strip()
 
 
+def call_openai_responses(api_key: str, model: str, prompt: str) -> str:
+    url = "https://api.openai.com/v1/responses"
+    body = json.dumps({"model": model, "input": prompt}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        if data.get("output_text"):
+            return str(data["output_text"]).strip()
+        for item in data.get("output", []):
+            for part in item.get("content", []):
+                if part.get("type") == "output_text" and part.get("text"):
+                    return str(part["text"]).strip()
+        raise KeyError("No output_text in Responses API reply")
+
+
 def call_openai_compat(base_url: str, api_key: str, model: str, prompt: str) -> str:
     url = base_url.rstrip("/") + "/chat/completions"
     body = json.dumps({
@@ -124,8 +147,12 @@ def run_llm(prompt: str, key_offset: int = 0, prefer_gpt: bool = False) -> tuple
 
     def try_gpt() -> tuple[str, str] | None:
         nonlocal last_err
-        # 1) Direct OpenAI API key (when billing credits exist)
+        # 1) Direct OpenAI API key: try GPT-6.3 Astra (Responses API) first, then mini fallbacks
         if OPENAI_API_KEY:
+            try:
+                return "openai/gpt-6.3-astra", call_openai_responses(OPENAI_API_KEY, "gpt-6.3-astra", prompt)
+            except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+                last_err = f"openai/gpt-6.3-astra: {e}"
             for m in ("gpt-4o-mini", "gpt-4.1-mini"):
                 try:
                     return f"openai/{m}", call_openai_compat("https://api.openai.com/v1", OPENAI_API_KEY, m, prompt)
@@ -480,6 +507,7 @@ def render_galaxy_dashboard(state: dict) -> None:
 
     <div class="actions">
       <button class="btn btn-warp" id="warpBtn">✦ Galaxy Finish Burst</button>
+      <a class="btn btn-alt" href="trust_edge_3d.html">🧊 3D Concept</a>
       <a class="btn btn-run" href="https://github.com/hari241125/trust-edge-24x7/actions" target="_blank" rel="noopener">▶ Trigger Full Run</a>
       <button class="btn btn-alt" id="refreshBtn">↻ Sync Live</button>
     </div>
