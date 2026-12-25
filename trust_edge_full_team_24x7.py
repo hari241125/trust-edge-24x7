@@ -1,23 +1,11 @@
 #!/usr/bin/env python3
 """
-Trust-Edge AI Startup Team — Full 24/7 Cloud Runner (GitHub Actions + GitHub Pages + iPhone ntfy)
-------------------------------------------------------------------------------------------------
-ZERO laptop needed | ZERO credit card | $0/month forever!
-
-Runs:
-  - Full rotating mode (--mode=full): Executes all 8 agents (research, evaluator, tech, coder,
-    business, pitch, creative, qa) + CEO synthesis using your 4 Gemini API keys from GitHub Secrets.
-  - Pulse mode (--mode=pulse, default on 30-min cron): Runs ONE rotating agent per cycle + live
-    readiness update so you stay WAY under free-tier API quotas & GitHub Action minutes while
-    continuously refining your 29 Dec 2026 pitch deck 24/7!
-
-Outputs:
-  - docs/index.html      -> Gorgeous dark iPhone 13 Live Dashboard (served free on GitHub Pages)
-  - 24x7_STATE.json      -> Persistent cloud state across all 24/7 runs
-  - 24x7_HISTORY.md      -> Rolling 24h activity log
-  - ntfy.sh push alert   -> Instant lock-screen notification on your iPhone 13!
-
-Secrets come strictly from environment variables (NEVER hardcoded).
+Trust-Edge AI Startup Team — Galaxy Mission-Control 24/7 Cloud Runner
+---------------------------------------------------------------------
+Deadline: 28 December 2026, 5:00 PM IST (before NSA 6.0 pitch on 29 Dec 2026)
+- Runs on GitHub Actions every 30 min (laptop OFF, $0/month, no credit card!)
+- Sends a 24-hour Executive Digest + per-run alerts via ntfy.sh to iPhone 13
+- Generates a 60fps Animated Galaxy Mission-Control dashboard at docs/index.html
 """
 
 from __future__ import annotations
@@ -43,7 +31,10 @@ NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
 STATE_FILE = "24x7_STATE.json"
 HISTORY_FILE = "24x7_HISTORY.md"
 DASHBOARD_FILE = os.path.join("docs", "index.html")
-PITCH_UTC = dt.datetime(2026, 12, 29, 3, 30, 0, tzinfo=dt.timezone.utc)  # 09:00 IST
+
+# Exact user deadline: 28 December 2026, 5:00 PM IST = 2026-12-28 11:30:00 UTC
+DEADLINE_UTC = dt.datetime(2026, 12, 28, 11, 30, 0, tzinfo=dt.timezone.utc)
+DEADLINE_LABEL = "28 Dec 2026 · 5:00 PM IST"
 
 SHARED_BLOCK = """
 PROJECT FACTS (Trust-Edge V3 design study)
@@ -66,21 +57,29 @@ RULES
 """
 
 AGENTS = [
-    ("research", "Research Analyst",
+    ("research", "Research Analyst", "#38bdf8",
+     "Find sourced facts on vaccine cold-chain problems in India/TN, last-mile carriers & prices, and WHO PQS requirements.",
      "List key sourced facts on: (1) vaccine cold-chain problems in India/Tamil Nadu, (2) last-mile carriers & users, (3) existing carriers & prices, (4) WHO PQS & Indian requirements. Mark anything unverified as MISSING: <what>."),
-    ("evaluator", "NSA 6.0 Judge",
-     "Score strictly: Innovation /45, Scalability /25, Economic Impact /20, Inclusivity & Diversity /10. Give score, evidence, what loses marks, and one fix possible before 29 Dec. Then list 10 hard panel questions with honest answers."),
-    ("tech", "Engineering Lead",
-     "List top 5 technical risks (freezing, Ø222 mm wide-neck heat leak, vacuum vessel strength, total weight, static e-ink badge). Design the smallest honest POC before 29 Dec using cheap parts + water vials (never real vaccines) + what it does NOT prove."),
-    ("coder", "Embedded Developer",
+    ("evaluator", "NSA 6.0 Judge", "#a78bfa",
+     "Score strictly out of 100 against official NSA 6.0 criteria and prepare 10 hard panel Q&As.",
+     "Score strictly: Innovation /45, Scalability /25, Economic Impact /20, Inclusivity & Diversity /10. Give score, evidence, what loses marks, and one fix possible before 28 Dec 5 PM. Then list 10 hard panel questions with honest answers."),
+    ("tech", "Engineering Lead", "#2dd4bf",
+     "Audit top 5 engineering risks (Ø222 mm wide neck, freezing, buckling, weight) and design an honest POC.",
+     "List top 5 technical risks (freezing, Ø222 mm wide-neck heat leak, vacuum vessel strength, total weight, static e-ink badge). Design the smallest honest POC before 28 Dec 5 PM using cheap parts + water vials (never real vaccines) + what it does NOT prove."),
+    ("coder", "Embedded Developer", "#34d399",
+     "Write Arduino DS18B20 CSV temperature logger firmware, wiring, and 3 test cases.",
      "Write Arduino-compatible firmware for DS18B20 temperature logging (CSV over Serial, flags < 2 C or > 8 C, handles disconnected sensor). Include wiring, complete code, 3 test cases, and state clearly it is untested on hardware."),
-    ("business", "Business & Finance Lead",
+    ("business", "Business & Finance", "#fbbf24",
+     "Build customer model, prototype cost estimates, unit price, roadmap, and funding ask.",
      "Give paying customer vs end user, business model, prototype cost breakdown [ESTIMATE], expected unit price [ESTIMATE], economic impact, 12-month 4-milestone roadmap, and funding ask + use. Show arithmetic clearly."),
-    ("pitch", "Pitch Lead",
+    ("pitch", "Pitch Lead", "#fb923c",
+     "Write the 8-slide deck structure and timed 3-minute speaking script split across the team.",
      "Write 8 slides (Problem, Users, Solution, How it works, What is new, Proof & stage, Market & business model, Team & roadmap) with max 3 short bullets + visual each, then a 3-minute script split across the team."),
-    ("creative", "Creative Director",
+    ("creative", "Creative Director", "#f472b6",
+     "Create 5 concept render image prompts and 4 eight-second video shot prompts.",
      "Write 5 image prompts (hero shot, exploded view, rural health worker concept, vial trays close-up, system diagram) + 4 video shot prompts (8 s each). Repeat: 'white pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.'"),
-    ("qa", "QA & Security Auditor",
+    ("qa", "QA & Security Auditor", "#f87171",
+     "Audit all agent outputs for unsupported claims, missing tags, safety violations, and secret leaks.",
      "Audit all outputs: every number tagged? No cold hold time or vaccine safety claim? No invented users, tests, partners, or patents? Stage stated honestly? No API keys, ID numbers, or phone numbers? Return PASS, or FAIL with exact fixes."),
 ]
 
@@ -98,7 +97,6 @@ def run_llm(prompt: str, key_offset: int = 0) -> tuple[str, str]:
     if not KEYS:
         return "no-key", "MISSING: Add GEMINI_KEY_1..4 in GitHub Repository Secrets to enable live AI runs."
     rotated = KEYS[key_offset % len(KEYS):] + KEYS[:key_offset % len(KEYS)]
-    # Primary: Gemini 4 Helium; Backup: Gemini 3.5 Flash Lite so 24/7 cron never dies
     last_err = "unknown"
     for model in ("gemini-4-helium", "gemini-3.5-flash-lite"):
         for idx, k in enumerate(rotated):
@@ -122,18 +120,27 @@ def load_state() -> dict:
         "last_run_ist": "Never",
         "last_agent": "none",
         "last_model": "none",
+        "last_daily_digest_iso": "",
+        "deadline_iso": DEADLINE_UTC.isoformat(),
+        "deadline_label": DEADLINE_LABEL,
         "outputs": {},
         "logs": [],
+        "daily_digests": [],
     }
 
 
 def save_state(state: dict) -> None:
+    state["deadline_iso"] = DEADLINE_UTC.isoformat()
+    state["deadline_label"] = DEADLINE_LABEL
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2, ensure_ascii=False)
 
 
 def render_history_md(state: dict) -> None:
-    lines = ["# Trust-Edge 24/7 Cloud Activity Log (Laptop OFF)\n"]
+    lines = [
+        "# Trust-Edge 24/7 Cloud Activity Log",
+        f"**Deadline:** {DEADLINE_LABEL}\n",
+    ]
     for item in state.get("logs", [])[:48]:
         lines.append(f"### Run #{item['run']} · {item['at_ist']} · `{item['agent']}` · `{item['model']}`")
         lines.append(f"> {item['snippet']}\n")
@@ -142,93 +149,22 @@ def render_history_md(state: dict) -> None:
         f.write("\n".join(lines))
 
 
-def render_iphone_dashboard(state: dict, hours_left: int) -> None:
-    os.makedirs("docs", exist_ok=True)
-    esc = lambda s: html.escape(str(s or ""))
-
-    agent_cards = []
-    for name, role, _ in AGENTS:
-        rec = state.get("outputs", {}).get(name)
-        if rec:
-            badge = f"<span class='ok'>✓ {esc(rec['at_ist'])}</span>"
-            body = f"<pre>{esc(rec['text'])}</pre>"
-            model_tag = f"<span class='tag'>{esc(rec['model'])}</span>"
-        else:
-            badge = "<span class='pending'>Pending next cycle</span>"
-            body = "<p class='muted'>Waiting for scheduled 24/7 rotation or full run.</p>"
-            model_tag = ""
-        agent_cards.append(
-            f"<details class='card' {'open' if name == state.get('last_agent') else ''}>"
-            f"<summary><b>{esc(name)}</b> · {esc(role)} {badge}</summary>"
-            f"{model_tag}{body}</details>"
-        )
-
-    log_rows = "".join(
-        f"<div class='log'><div class='lmeta'><b>#{esc(l['run'])}</b> · {esc(l['at_ist'])} · "
-        f"<span class='accent'>{esc(l['agent'])}</span> · {esc(l['model'])}</div>"
-        f"<div class='ltxt'>{esc(l['snippet'])}</div></div>"
-        for l in state.get("logs", [])[:24]
-    ) or "<p class='muted'>No runs logged yet.</p>"
-
-    page = f"""<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="refresh" content="60">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Trust-Edge">
-<title>Trust-Edge 24/7 Live</title>
-<style>
-*{{box-sizing:border-box}}
-body{{margin:0;padding:14px 14px 48px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;background:#071017;color:#eef4f8}}
-.hero{{background:linear-gradient(135deg,#132535,#0c1923);border:1px solid #244056;border-radius:18px;padding:18px;margin-bottom:14px}}
-h1{{margin:0 0 4px;font-size:21px;color:#ff6a2b}}
-h2{{margin:18px 0 10px;font-size:15px;color:#8cdbd9}}
-.sub{{font-size:12px;color:#9bb2c4}}
-.pills{{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}}
-.pill{{background:#1c3549;border:1px solid #2f516c;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600}}
-.live{{color:#35e0a1;border-color:#207d5c}}
-.card{{background:#0f1d28;border:1px solid #20374a;border-radius:14px;padding:12px 14px;margin-bottom:10px}}
-summary{{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}}
-.ok{{color:#35e0a1;font-size:11px;font-weight:600}}
-.pending{{color:#f7b955;font-size:11px}}
-.tag{{display:inline-block;margin:8px 0 4px;padding:2px 8px;border-radius:6px;background:#1d3548;font-size:11px;color:#9fd3e8}}
-pre{{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.45;font-family:inherit;color:#e6eef4}}
-.log{{background:#0c1720;border:1px solid #1a2d3d;border-radius:12px;padding:10px 12px;margin-bottom:8px}}
-.lmeta{{font-size:11px;color:#8ea6b9;margin-bottom:4px}}
-.accent{{color:#ff884d;font-weight:700}}
-.ltxt{{font-size:12.5px;color:#dce6ee;line-height:1.38}}
-.muted{{color:#8da3b5;font-size:12px}}
-</style></head><body>
-<div class="hero">
-  <h1>Trust-Edge 24/7 Cloud Live</h1>
-  <div class="sub">$0/month · Zero Laptop · Auto-refreshes every 60s</div>
-  <div class="pills">
-    <span class="pill live">● LIVE</span>
-    <span class="pill">{hours_left}h to NSA 6.0</span>
-    <span class="pill">{esc(state.get('run_count', 0))} total runs</span>
-    <span class="pill">Last: {esc(state.get('last_agent', 'none'))}</span>
-  </div>
-  <div class="sub" style="margin-top:8px">Updated: {esc(state.get('last_run_ist', 'Never'))}</div>
-</div>
-<h2>8-Agent Startup Team Outputs</h2>
-{''.join(agent_cards)}
-<h2>24-Hour Activity Timeline</h2>
-{log_rows}
-<div class="sub" style="text-align:center;margin-top:18px">Trust-Edge V3 · Screening outputs only — never claim vaccine safety without physical tests.</div>
-</body></html>"""
-
-    with open(DASHBOARD_FILE, "w", encoding="utf-8") as f:
-        f.write(page)
-
-
-def push_ntfy(title: str, body: str) -> None:
+def push_ntfy(title: str, body: str, tags: str = "robot,rocket", click_url: str = "https://hari241125.github.io/trust-edge-24x7/") -> None:
     if not NTFY_TOPIC:
         return
     try:
+        # Pure ASCII header safety
+        safe_title = title.encode("ascii", "ignore").decode("ascii").strip() or "Trust-Edge 24/7"
         req = urllib.request.Request(
             f"https://ntfy.sh/{NTFY_TOPIC}",
             data=body[:900].encode("utf-8"),
-            headers={"Title": title, "Priority": "default", "Tags": "robot,rocket", "Content-Type": "text/plain; charset=utf-8"},
+            headers={
+                "Title": safe_title,
+                "Priority": "default",
+                "Tags": tags,
+                "Click": click_url,
+                "Content-Type": "text/plain; charset=utf-8",
+            },
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -237,8 +173,662 @@ def push_ntfy(title: str, body: str) -> None:
         print(f"ntfy warning: {e}")
 
 
+def render_galaxy_dashboard(state: dict) -> None:
+    os.makedirs("docs", exist_ok=True)
+    # Embed sanitized initial JSON directly inside the HTML so it loads instantaneously with zero flash
+    initial_json = json.dumps({
+        "deadline_iso": DEADLINE_UTC.isoformat(),
+        "deadline_label": DEADLINE_LABEL,
+        "run_count": state.get("run_count", 0),
+        "next_agent_idx": int(state.get("next_agent_idx", 0)) % len(AGENTS),
+        "last_run_ist": state.get("last_run_ist", "Never"),
+        "last_agent": state.get("last_agent", "none"),
+        "last_model": state.get("last_model", "none"),
+        "outputs": state.get("outputs", {}),
+        "logs": state.get("logs", [])[:30],
+        "daily_digests": state.get("daily_digests", [])[:7],
+        "agents": [
+            {"id": a[0], "role": a[1], "color": a[2], "mission": a[3]}
+            for a in AGENTS
+        ],
+    }, ensure_ascii=False).replace("</", "<\\/")
+
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trust-Edge">
+<meta name="theme-color" content="#040712">
+<title>Trust-Edge · Galaxy Mission Control</title>
+<style>
+  :root {{
+    --bg: #040712;
+    --panel: rgba(11, 19, 38, 0.72);
+    --border: rgba(120, 170, 255, 0.18);
+    --text: #eef5ff;
+    --muted: #93a8c7;
+    --accent: #ff7a3d;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+  }}
+  * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
+  html, body {{
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }}
+  #galaxy {{
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }}
+  .shell {{
+    position: relative; z-index: 1;
+    max-width: 680px; margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(46px, env(safe-area-inset-bottom));
+  }}
+  .glass {{
+    background: var(--panel);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  }}
+  .hero {{ padding: 18px 16px; margin-bottom: 14px; position: relative; overflow: hidden; }}
+  .hero::after {{
+    content: ""; position: absolute; inset: -1px; border-radius: 20px; pointer-events: none;
+    background: linear-gradient(125deg, rgba(56,189,248,0.22), transparent 35%, rgba(167,139,250,0.2) 70%, rgba(255,122,61,0.22));
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
+  }}
+  .top-row {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; }}
+  .brand h1 {{
+    margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #fff, #7dd3fc 50%, #ff9a62);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }}
+  .brand .sub {{ font-size: 12px; color: var(--muted); margin-top: 2px; }}
+  .live-pill {{
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); color: var(--emerald);
+    white-space: nowrap;
+  }}
+  .dot {{
+    width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald); animation: pulse 1.8s ease-in-out infinite;
+  }}
+  @keyframes pulse {{ 0%,100% {{ transform: scale(1); opacity: 1; }} 50% {{ transform: scale(1.45); opacity: 0.45; }} }}
+
+  .countdown {{
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 12px;
+  }}
+  .cbox {{
+    background: rgba(5, 10, 24, 0.65); border: 1px solid rgba(125,211,252,0.16);
+    border-radius: 14px; padding: 10px 6px; text-align: center;
+  }}
+  .cnum {{ font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }}
+  .clbl {{ font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }}
+
+  .bar-wrap {{
+    height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08);
+    overflow: hidden; position: relative; margin: 10px 0 6px;
+  }}
+  .bar-fill {{
+    height: 100%; border-radius: 999px; width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #ff7a3d, #34d399);
+    background-size: 240% 100%;
+    transition: width 1.1s cubic-bezier(.22,1,.36,1);
+    animation: shimmer 3.5s linear infinite;
+    box-shadow: 0 0 18px rgba(56,189,248,0.55);
+  }}
+  @keyframes shimmer {{ 0% {{ background-position: 0% 50%; }} 100% {{ background-position: 240% 50%; }} }}
+  .prog-meta {{ display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }}
+
+  .orbit-card {{ padding: 10px 10px 12px; margin-bottom: 14px; text-align: center; }}
+  #orbitCanvas {{ width: 100%; height: 290px; display: block; border-radius: 14px; touch-action: manipulation; }}
+  .orbit-tip {{ font-size: 11px; color: var(--muted); margin-top: 6px; }}
+
+  .actions {{ display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }}
+  .btn {{
+    flex: 1; min-width: 120px; border: 0; border-radius: 12px; padding: 11px 14px;
+    font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer; text-align: center;
+    text-decoration: none; transition: transform .18s ease, box-shadow .18s ease;
+  }}
+  .btn:active {{ transform: scale(0.96); }}
+  .btn-warp {{ background: linear-gradient(135deg, #6366f1, #ec4899); box-shadow: 0 6px 20px rgba(168,85,247,0.35); }}
+  .btn-run {{ background: linear-gradient(135deg, #ff7a3d, #f59e0b); box-shadow: 0 6px 20px rgba(255,122,61,0.32); }}
+  .btn-alt {{ background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.4); color: #bae6fd; }}
+
+  .next-card {{
+    padding: 15px 16px; margin-bottom: 14px; position: relative; overflow: hidden;
+    border-color: rgba(251, 191, 36, 0.35);
+    background: linear-gradient(135deg, rgba(25,20,50,0.82), rgba(14,25,44,0.82));
+  }}
+  .next-eyebrow {{ font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--amber); text-transform: uppercase; }}
+  .next-title {{ font-size: 17px; font-weight: 800; margin: 4px 0; }}
+  .next-desc {{ font-size: 12.5px; color: #cbd8eb; line-height: 1.45; }}
+
+  h2.sec {{
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: #93c5fd; margin: 18px 4px 10px; display: flex; align-items: center; gap: 8px;
+  }}
+
+  /* Full Visual Flow Pipeline */
+  .flow {{ display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }}
+  .fstep {{
+    display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px;
+    padding: 12px 13px; border-radius: 15px; background: var(--panel);
+    border: 1px solid var(--border); position: relative;
+    transition: transform .2s ease, border-color .3s ease;
+  }}
+  .fstep.done {{ border-color: rgba(52,211,153,0.42); }}
+  .fstep.next {{
+    border-color: rgba(251,191,36,0.65);
+    box-shadow: 0 0 22px rgba(251,191,36,0.18);
+    animation: nextGlow 2.4s ease-in-out infinite;
+  }}
+  @keyframes nextGlow {{
+    0%,100% {{ box-shadow: 0 0 12px rgba(251,191,36,0.14); }}
+    50% {{ box-shadow: 0 0 28px rgba(251,191,36,0.34); }}
+  }}
+  .fnum {{
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 800; font-size: 13px; background: rgba(255,255,255,0.06); color: #fff;
+  }}
+  .fstep.done .fnum {{ background: rgba(52,211,153,0.2); color: var(--emerald); }}
+  .fstep.next .fnum {{ background: rgba(251,191,36,0.22); color: var(--amber); }}
+  .finfo b {{ font-size: 14px; display: block; }}
+  .finfo span {{ font-size: 11.5px; color: var(--muted); }}
+  .badge {{
+    font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+    letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+  }}
+  .b-done {{ background: rgba(52,211,153,0.16); color: var(--emerald); }}
+  .b-next {{ background: rgba(251,191,36,0.2); color: var(--amber); }}
+  .b-wait {{ background: rgba(148,163,184,0.14); color: #94a3b8; }}
+
+  details.acard {{
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }}
+  details.acard[open] {{ border-color: rgba(56,189,248,0.45); }}
+  details.acard summary {{
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; gap: 8px; font-size: 14px; font-weight: 700;
+  }}
+  details.acard summary::-webkit-details-marker {{ display: none; }}
+  .mtag {{
+    display: inline-block; margin: 10px 0 4px; padding: 3px 8px; border-radius: 6px;
+    font-size: 10.5px; background: rgba(56,189,248,0.14); color: #7dd3fc;
+  }}
+  pre.out {{
+    margin: 6px 0 0; padding: 11px; border-radius: 12px;
+    background: rgba(2, 6, 16, 0.78); border: 1px solid rgba(255,255,255,0.06);
+    white-space: pre-wrap; word-break: break-word; font-size: 12.5px; line-height: 1.48;
+    color: #e2eeff; font-family: inherit; max-height: 55vh; overflow-y: auto;
+  }}
+  .copy-btn {{
+    margin-top: 8px; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700;
+    background: rgba(255,255,255,0.08); color: #dbeafe; border: 1px solid rgba(255,255,255,0.14);
+    cursor: pointer;
+  }}
+
+  .log-item {{
+    padding: 11px 13px; border-radius: 14px; background: rgba(8, 15, 30, 0.72);
+    border: 1px solid rgba(120,170,255,0.12); margin-bottom: 8px;
+  }}
+  .lmeta {{ font-size: 11px; color: var(--muted); margin-bottom: 4px; }}
+  .lmeta b {{ color: #7dd3fc; }}
+  .ltxt {{ font-size: 12.5px; color: #dbe8f8; line-height: 1.4; }}
+  .foot {{ text-align: center; font-size: 11px; color: var(--muted); margin-top: 22px; line-height: 1.5; }}
+
+  @media (prefers-reduced-motion: reduce) {{
+    .dot, .bar-fill, .fstep.next {{ animation: none !important; }}
+  }}
+</style>
+</head>
+<body>
+<canvas id="galaxy" aria-hidden="true"></canvas>
+<div class="shell">
+
+  <section class="glass hero">
+    <div class="top-row">
+      <div class="brand">
+        <h1>Trust-Edge Galaxy HQ</h1>
+        <div class="sub">24/7 Cloud Startup Team · Deadline: <b id="dlLabel">{html.escape(DEADLINE_LABEL)}</b></div>
+      </div>
+      <div class="live-pill"><span class="dot"></span>LIVE 24/7</div>
+    </div>
+
+    <div class="countdown" aria-label="Countdown to deadline">
+      <div class="cbox"><div class="cnum" id="cdD">--</div><div class="clbl">Days</div></div>
+      <div class="cbox"><div class="cnum" id="cdH">--</div><div class="clbl">Hours</div></div>
+      <div class="cbox"><div class="cnum" id="cdM">--</div><div class="clbl">Min</div></div>
+      <div class="cbox"><div class="cnum" id="cdS">--</div><div class="clbl">Sec</div></div>
+    </div>
+
+    <div class="bar-wrap"><div class="bar-fill" id="pBar"></div></div>
+    <div class="prog-meta">
+      <span id="pText">0 / 8 Agents Complete</span>
+      <span id="runMeta">0 total runs</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-warp" id="warpBtn">✦ Galaxy Finish Burst</button>
+      <a class="btn btn-run" href="https://github.com/hari241125/trust-edge-24x7/actions" target="_blank" rel="noopener">▶ Trigger Full Run</a>
+      <button class="btn btn-alt" id="refreshBtn">↻ Sync Live</button>
+    </div>
+  </section>
+
+  <section class="glass orbit-card">
+    <canvas id="orbitCanvas" aria-label="Interactive orbital agent galaxy"></canvas>
+    <div class="orbit-tip">Glowing beams = finished tasks · Pulsing gold ring = next agent · Tap any planet to open its output</div>
+  </section>
+
+  <section class="glass next-card" id="nextCard">
+    <div class="next-eyebrow">⚡ What Your Agent Will Do Next</div>
+    <div class="next-title" id="nextTitle">Loading queue...</div>
+    <div class="next-desc" id="nextDesc"></div>
+    <div class="sub" style="margin-top:8px" id="nextTiming">Auto-runs every 30 min · 24h Executive Digest pushed to iPhone ntfy</div>
+  </section>
+
+  <h2 class="sec">Full 8-Agent Mission Flow</h2>
+  <div class="flow" id="flowList"></div>
+
+  <h2 class="sec">24-Hour Executive Briefings</h2>
+  <div id="digestList"></div>
+
+  <h2 class="sec">Agent Deliverables (Tap to Open)</h2>
+  <div id="outputsList"></div>
+
+  <h2 class="sec">Live 24-Hour Activity Timeline</h2>
+  <div id="timelineList"></div>
+
+  <div class="foot">
+    Last synced: <span id="syncTime">--</span><br>
+    Trust-Edge V3 · Screening outputs only — physical chamber testing required before vaccine claims.
+  </div>
+</div>
+
+<script>
+const INITIAL_STATE = {initial_json};
+let STATE = INITIAL_STATE;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function renderUI() {{
+  const agents = STATE.agents || [];
+  const outputs = STATE.outputs || {{}};
+  const doneCount = agents.filter(a => outputs[a.id]).length;
+  const pct = agents.length ? Math.round((doneCount / agents.length) * 100) : 0;
+  document.getElementById('pBar').style.width = pct + '%';
+  document.getElementById('pText').textContent = doneCount + ' / ' + agents.length + ' Agents Complete (' + pct + '%)';
+  document.getElementById('runMeta').textContent = (STATE.run_count || 0) + ' total runs · Last: ' + (STATE.last_run_ist || 'Never');
+  document.getElementById('syncTime').textContent = new Date().toLocaleTimeString('en-IN', {{ hour12: true }});
+
+  const nextIdx = (STATE.next_agent_idx || 0) % Math.max(1, agents.length);
+  const nextAg = agents[nextIdx] || {{ id: 'research', role: 'Research Analyst', mission: '' }};
+  document.getElementById('nextTitle').textContent = (doneCount === agents.length ? '🔄 Refresh Cycle: ' : 'Step ' + (nextIdx + 1) + ': ') + nextAg.id.toUpperCase() + ' — ' + nextAg.role;
+  document.getElementById('nextDesc').textContent = nextAg.mission;
+
+  // Flow pipeline
+  document.getElementById('flowList').innerHTML = agents.map((a, i) => {{
+    const isDone = Boolean(outputs[a.id]);
+    const isNext = i === nextIdx;
+    const cls = isNext ? 'next' : (isDone ? 'done' : '');
+    const badge = isNext ? '<span class="badge b-next">NEXT UP</span>' : (isDone ? '<span class="badge b-done">✓ DONE</span>' : '<span class="badge b-wait">QUEUED</span>');
+    return `<div class="fstep ${{cls}}" data-agent="${{esc(a.id)}}" style="cursor:pointer">
+      <div class="fnum" style="border:1px solid ${{a.color}}66">${{isDone ? '✓' : (i + 1)}}</div>
+      <div class="finfo"><b>${{esc(a.id)}} · ${{esc(a.role)}}</b><span>${{esc(a.mission)}}</span></div>
+      ${{badge}}
+    </div>`;
+  }}).join('');
+  document.querySelectorAll('.fstep').forEach(el => {{
+    el.onclick = () => focusAgentCard(el.dataset.agent);
+  }});
+
+  // Daily digests
+  const digs = STATE.daily_digests || [];
+  document.getElementById('digestList').innerHTML = digs.length
+    ? digs.map(d => `<div class="log-item"><div class="lmeta"><b>24h Digest · ${{esc(d.at_ist)}}</b> · ${{esc(d.done)}}/8 done · ${{esc(d.hours_left)}}h left</div><div class="ltxt">${{esc(d.summary)}}</div></div>`).join('')
+    : '<div class="log-item"><div class="ltxt" style="color:var(--muted)">Daily 24-hour executive summary sends automatically to your iPhone 13 ntfy app and appears here after the first full cycle.</div></div>';
+
+  // Outputs accordion
+  document.getElementById('outputsList').innerHTML = agents.map(a => {{
+    const rec = outputs[a.id];
+    const openAttr = a.id === STATE.last_agent ? ' open' : '';
+    if (!rec) {{
+      return `<details class="acard" id="card-${{esc(a.id)}}"${{openAttr}}>
+        <summary><span><span style="color:${{a.color}}">●</span> ${{esc(a.id)}} · ${{esc(a.role)}}</span><span class="badge b-wait">PENDING</span></summary>
+        <p class="sub" style="margin:10px 0 2px">Scheduled next in rotation: ${{esc(a.mission)}}</p>
+      </details>`;
+    }}
+    return `<details class="acard" id="card-${{esc(a.id)}}"${{openAttr}}>
+      <summary><span><span style="color:${{a.color}}">●</span> ${{esc(a.id)}} · ${{esc(a.role)}}</span><span class="badge b-done">✓ ${{esc(rec.at_ist)}}</span></summary>
+      <span class="mtag">${{esc(rec.model)}}</span>
+      <pre class="out">${{esc(rec.text)}}</pre>
+      <button class="copy-btn" data-copy="${{esc(a.id)}}">Copy Deliverable</button>
+    </details>`;
+  }}).join('');
+  document.querySelectorAll('.copy-btn').forEach(btn => {{
+    btn.onclick = () => {{
+      const rec = outputs[btn.dataset.copy];
+      if (!rec) return;
+      navigator.clipboard?.writeText(rec.text);
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => btn.textContent = 'Copy Deliverable', 1500);
+    }};
+  }});
+
+  // Timeline
+  const logs = STATE.logs || [];
+  document.getElementById('timelineList').innerHTML = logs.length
+    ? logs.map(l => `<div class="log-item"><div class="lmeta"><b>#${{esc(l.run)}}</b> · ${{esc(l.at_ist)}} · <b style="color:#ff9a62">${{esc(l.agent)}}</b> · ${{esc(l.model)}}</div><div class="ltxt">${{esc(l.snippet)}}</div></div>`).join('')
+    : '<div class="log-item"><div class="ltxt" style="color:var(--muted)">Waiting for first scheduled run...</div></div>';
+
+  if (doneCount === agents.length && agents.length > 0 && !window._autoBursted) {{
+    window._autoBursted = true;
+    setTimeout(triggerSupernova, 900);
+  }}
+}}
+
+function focusAgentCard(id) {{
+  const el = document.getElementById('card-' + id);
+  if (!el) return;
+  el.open = true;
+  el.scrollIntoView({{ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }});
+  triggerSupernova();
+}}
+
+// Live 1-second Countdown to 28 Dec 2026 5:00 PM IST
+function tickCountdown() {{
+  const target = new Date(STATE.deadline_iso).getTime();
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cdD').textContent = String(d).padStart(2, '0');
+  document.getElementById('cdH').textContent = String(h).padStart(2, '0');
+  document.getElementById('cdM').textContent = String(m).padStart(2, '0');
+  document.getElementById('cdS').textContent = String(s).padStart(2, '0');
+}}
+setInterval(tickCountdown, 1000);
+tickCountdown();
+
+// Smooth background sync from 24x7_STATE.json (no jarring full-page reload!)
+async function syncLiveState() {{
+  try {{
+    const res = await fetch('../24x7_STATE.json?t=' + Date.now(), {{ cache: 'no-store' }});
+    if (!res.ok) return;
+    const fresh = await res.json();
+    STATE = {{ ...STATE, ...fresh, agents: STATE.agents }};
+    renderUI();
+  }} catch (e) {{ /* local file preview */ }}
+}}
+setInterval(syncLiveState, 30000);
+document.getElementById('refreshBtn').onclick = () => {{ syncLiveState(); triggerSupernova(); }};
+
+// =========================================================================
+// 1. DEEP-SPACE GALAXY BACKGROUND CANVAS (Stars, Nebulae, Shooting Stars, Supernova)
+// =========================================================================
+const gCanvas = document.getElementById('galaxy');
+const gCtx = gCanvas.getContext('2d');
+let gw = 0, gh = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+const stars = [], comets = [], burst = [];
+
+function resizeGalaxy() {{
+  gw = window.innerWidth; gh = window.innerHeight;
+  gCanvas.width = gw * dpr; gCanvas.height = gh * dpr;
+  gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}}
+resizeGalaxy();
+window.addEventListener('resize', resizeGalaxy);
+
+for (let i = 0; i < 160; i++) {{
+  stars.push({{
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.8 + 0.3,
+    spd: Math.random() * 0.00018 + 0.00004,
+    ph: Math.random() * Math.PI * 2,
+    hue: ['#ffffff', '#bae6fd', '#ddd6fe', '#fde68a'][i % 4],
+  }});
+}}
+
+function triggerSupernova() {{
+  const cx = gw / 2, cy = Math.min(gh * 0.32, 260);
+  const colors = ['#38bdf8', '#a78bfa', '#ff7a3d', '#34d399', '#fbbf24', '#f472b6', '#ffffff'];
+  for (let i = 0; i < 75; i++) {{
+    const ang = Math.random() * Math.PI * 2;
+    const spd = Math.random() * 5.2 + 1.4;
+    burst.push({{
+      x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+      life: 1, decay: Math.random() * 0.018 + 0.012,
+      r: Math.random() * 3.2 + 1.2,
+      color: colors[i % colors.length],
+    }});
+  }}
+}}
+document.getElementById('warpBtn').onclick = triggerSupernova;
+
+let gt = 0;
+function drawGalaxy() {{
+  gt += 0.012;
+  gCtx.fillStyle = '#040712';
+  gCtx.fillRect(0, 0, gw, gh);
+
+  // Drifting nebula glows
+  const nebulae = [
+    [gw * (0.2 + Math.sin(gt * 0.3) * 0.08), gh * 0.22, 280, 'rgba(56,189,248,0.16)'],
+    [gw * (0.82 + Math.cos(gt * 0.25) * 0.06), gh * 0.48, 320, 'rgba(139,92,246,0.16)'],
+    [gw * 0.5, gh * (0.84 + Math.sin(gt * 0.2) * 0.05), 300, 'rgba(255,122,61,0.11)'],
+  ];
+  for (const [nx, ny, nr, col] of nebulae) {{
+    const rg = gCtx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+    rg.addColorStop(0, col); rg.addColorStop(1, 'transparent');
+    gCtx.fillStyle = rg; gCtx.beginPath(); gCtx.arc(nx, ny, nr, 0, Math.PI * 2); gCtx.fill();
+  }}
+
+  // Twinkling stars
+  for (const s of stars) {{
+    if (!reduceMotion) s.y = (s.y + s.spd) % 1;
+    const tw = 0.45 + 0.55 * Math.sin(gt * 2.2 + s.ph);
+    gCtx.globalAlpha = tw;
+    gCtx.fillStyle = s.hue;
+    gCtx.beginPath();
+    gCtx.arc(s.x * gw, s.y * gh, s.r, 0, Math.PI * 2);
+    gCtx.fill();
+  }}
+  gCtx.globalAlpha = 1;
+
+  // Occasional shooting stars
+  if (!reduceMotion && Math.random() < 0.015) {{
+    comets.push({{ x: Math.random() * gw * 0.8, y: Math.random() * gh * 0.4, vx: 6 + Math.random() * 4, vy: 3 + Math.random() * 2, life: 1 }});
+  }}
+  for (let i = comets.length - 1; i >= 0; i--) {{
+    const c = comets[i];
+    c.x += c.vx; c.y += c.vy; c.life -= 0.025;
+    if (c.life <= 0) {{ comets.splice(i, 1); continue; }}
+    const lg = gCtx.createLinearGradient(c.x, c.y, c.x - c.vx * 10, c.y - c.vy * 10);
+    lg.addColorStop(0, `rgba(255,255,255,${{c.life}})`);
+    lg.addColorStop(1, 'transparent');
+    gCtx.strokeStyle = lg; gCtx.lineWidth = 2;
+    gCtx.beginPath(); gCtx.moveTo(c.x, c.y); gCtx.lineTo(c.x - c.vx * 10, c.y - c.vy * 10); gCtx.stroke();
+  }}
+
+  // Supernova celebration burst
+  for (let i = burst.length - 1; i >= 0; i--) {{
+    const p = burst[i];
+    p.x += p.vx; p.y += p.vy; p.vx *= 0.97; p.vy *= 0.97; p.life -= p.decay;
+    if (p.life <= 0) {{ burst.splice(i, 1); continue; }}
+    gCtx.globalAlpha = p.life;
+    gCtx.fillStyle = p.color;
+    gCtx.beginPath(); gCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2); gCtx.fill();
+  }}
+  gCtx.globalAlpha = 1;
+  if (!reduceMotion) requestAnimationFrame(drawGalaxy);
+}}
+drawGalaxy();
+
+// =========================================================================
+// 2. INTERACTIVE ORBITAL AGENT CONSTELLATION (CEO Sun + 8 Orbiting Planets)
+// =========================================================================
+const oCanvas = document.getElementById('orbitCanvas');
+const oCtx = oCanvas.getContext('2d');
+let planetHits = [];
+
+function resizeOrbit() {{
+  const rect = oCanvas.getBoundingClientRect();
+  oCanvas.width = rect.width * dpr; oCanvas.height = rect.height * dpr;
+  oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}}
+resizeOrbit();
+window.addEventListener('resize', resizeOrbit);
+
+let ot = 0;
+function drawOrbit() {{
+  const rect = oCanvas.getBoundingClientRect();
+  const w = rect.width, h = rect.height;
+  const cx = w / 2, cy = h / 2;
+  const rInner = Math.min(w, h) * 0.25;
+  const rOuter = Math.min(w, h) * 0.40;
+  ot += reduceMotion ? 0 : 0.008;
+
+  oCtx.clearRect(0, 0, w, h);
+
+  // Orbit rings
+  [rInner, rOuter].forEach((r, idx) => {{
+    oCtx.strokeStyle = idx === 0 ? 'rgba(56,189,248,0.22)' : 'rgba(167,139,250,0.20)';
+    oCtx.lineWidth = 1;
+    oCtx.setLineDash([4, 6]);
+    oCtx.beginPath(); oCtx.arc(cx, cy, r, 0, Math.PI * 2); oCtx.stroke();
+  }});
+  oCtx.setLineDash([]);
+
+  const agents = STATE.agents || [];
+  const outputs = STATE.outputs || {{}};
+  const nextIdx = (STATE.next_agent_idx || 0) % Math.max(1, agents.length);
+  planetHits = [];
+
+  // Beams & orbiting agent planets
+  agents.forEach((a, i) => {{
+    const isInner = i % 2 === 0;
+    const rad = isInner ? rInner : rOuter;
+    const speed = isInner ? 0.55 : -0.35;
+    const angle = (i / agents.length) * Math.PI * 2 + ot * speed;
+    const px = cx + Math.cos(angle) * rad;
+    const py = cy + Math.sin(angle) * rad;
+    const isDone = Boolean(outputs[a.id]);
+    const isNext = i === nextIdx;
+
+    // Energy beam to CEO core
+    if (isDone || isNext) {{
+      const bg = oCtx.createLinearGradient(cx, cy, px, py);
+      bg.addColorStop(0, isNext ? 'rgba(251,191,36,0.75)' : a.color + 'cc');
+      bg.addColorStop(1, 'transparent');
+      oCtx.strokeStyle = bg;
+      oCtx.lineWidth = isNext ? 2.4 : 1.5;
+      oCtx.beginPath(); oCtx.moveTo(cx, cy); oCtx.lineTo(px, py); oCtx.stroke();
+    }}
+
+    // Halo ring
+    if (isNext) {{
+      const pulseR = 16 + Math.sin(ot * 6) * 5;
+      oCtx.strokeStyle = '#fbbf24';
+      oCtx.lineWidth = 2;
+      oCtx.beginPath(); oCtx.arc(px, py, pulseR, 0, Math.PI * 2); oCtx.stroke();
+    }}
+
+    // Planet body
+    const pg = oCtx.createRadialGradient(px - 3, py - 3, 2, px, py, 13);
+    pg.addColorStop(0, '#fff');
+    pg.addColorStop(0.35, isDone ? a.color : (isNext ? '#fbbf24' : '#475569'));
+    pg.addColorStop(1, 'rgba(0,0,0,0.6)');
+    oCtx.fillStyle = pg;
+    oCtx.beginPath(); oCtx.arc(px, py, isNext ? 12 : (isDone ? 10 : 8), 0, Math.PI * 2); oCtx.fill();
+
+    // Label
+    oCtx.font = '700 10.5px -apple-system, sans-serif';
+    oCtx.fillStyle = isNext ? '#fde68a' : (isDone ? '#e2f4ff' : '#94a3b8');
+    oCtx.textAlign = 'center';
+    oCtx.fillText(a.id, px, py + 22);
+
+    planetHits.push({{ id: a.id, x: px, y: py, r: 22 }});
+  }});
+
+  // Central pulsing CEO core star
+  const glow = oCtx.createRadialGradient(cx, cy, 4, cx, cy, 38 + Math.sin(ot * 4) * 5);
+  glow.addColorStop(0, '#ffffff');
+  glow.addColorStop(0.28, '#ff7a3d');
+  glow.addColorStop(0.65, 'rgba(139,92,246,0.35)');
+  glow.addColorStop(1, 'transparent');
+  oCtx.fillStyle = glow;
+  oCtx.beginPath(); oCtx.arc(cx, cy, 42, 0, Math.PI * 2); oCtx.fill();
+
+  oCtx.font = '800 11px -apple-system, sans-serif';
+  oCtx.fillStyle = '#fff';
+  oCtx.textAlign = 'center';
+  oCtx.textBaseline = 'middle';
+  oCtx.fillText('CEO', cx, cy);
+
+  if (!reduceMotion) requestAnimationFrame(drawOrbit);
+}}
+drawOrbit();
+
+oCanvas.addEventListener('click', (e) => {{
+  const r = oCanvas.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const hit = planetHits.find(p => Math.hypot(p.x - mx, p.y - my) <= p.r);
+  if (hit) focusAgentCard(hit.id);
+}});
+
+renderUI();
+</script>
+</body>
+</html>"""
+    with open(DASHBOARD_FILE, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
+def maybe_send_daily_digest(state: dict, now_utc: dt.datetime, ist_str: str, hours_left: int) -> None:
+    last_iso = state.get("last_daily_digest_iso", "")
+    should_send = not last_iso
+    if last_iso:
+        try:
+            elapsed_h = (now_utc - dt.datetime.fromisoformat(last_iso)).total_seconds() / 3600
+            should_send = elapsed_h >= 24.0
+        except Exception:
+            should_send = True
+    if not should_send:
+        return
+    done_ids = [a[0] for a in AGENTS if a[0] in state.get("outputs", {})]
+    missing_ids = [a[0] for a in AGENTS if a[0] not in state.get("outputs", {})]
+    next_ag = AGENTS[int(state.get("next_agent_idx", 0)) % len(AGENTS)][0]
+    summary = (
+        f"24h Digest ({hours_left}h to 28 Dec 5 PM IST): "
+        f"{len(done_ids)}/8 done ({', '.join(done_ids) or 'none'}). "
+        f"Remaining: {', '.join(missing_ids) or 'all refreshed!'}. "
+        f"Next up: {next_ag}."
+    )
+    state["last_daily_digest_iso"] = now_utc.isoformat()
+    state.setdefault("daily_digests", []).insert(0, {
+        "at_ist": ist_str, "done": len(done_ids), "hours_left": hours_left, "summary": summary,
+    })
+    state["daily_digests"] = state["daily_digests"][:14]
+    push_ntfy(f"Trust-Edge 24h Digest ({len(done_ids)}/8 done)", summary, tags="calendar,star")
+
+
 def run_one_agent(state: dict, idx: int, hours_left: int, ist_str: str) -> tuple[str, str, str]:
-    name, role, task = AGENTS[idx]
+    name, role, _, _, task = AGENTS[idx]
     prior_context = ""
     if name == "qa" and state.get("outputs"):
         prior_context = "\n\nPRIOR AGENT OUTPUTS TO AUDIT:\n" + "\n\n".join(
@@ -248,9 +838,9 @@ def run_one_agent(state: dict, idx: int, hours_left: int, ist_str: str) -> tuple
         prior_context = "\n\nRESEARCH NOTES:\n" + state["outputs"]["research"]["text"][:800]
 
     prompt = (
-        f"You are `{name}` ({role}) on the Trust-Edge student startup team preparing for National Startup Awards 6.0 on 29 Dec 2026.\n"
-        f"Time: {ist_str} | Hours left to pitch: {hours_left}h\n\n"
-        f"TASK:\n{task}{prior_context}\n{SHARED_BLOCK}"
+        f"You are `{name}` ({role}) on the Trust-Edge student startup team. "
+        f"Internal finish deadline: {DEADLINE_LABEL} ({hours_left}h remaining) before the NSA 6.0 pitch on 29 Dec 2026.\n"
+        f"Time: {ist_str}\n\nTASK:\n{task}{prior_context}\n{SHARED_BLOCK}"
     )
     model_used, text = run_llm(prompt, key_offset=state["run_count"] + idx)
     state["run_count"] = int(state.get("run_count", 0)) + 1
@@ -273,31 +863,33 @@ def main() -> None:
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     ist_str = (now_utc + dt.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d %I:%M %p IST")
-    hours_left = max(0, round((PITCH_UTC - now_utc).total_seconds() / 3600))
+    hours_left = max(0, round((DEADLINE_UTC - now_utc).total_seconds() / 3600))
 
     state = load_state()
     if args.mode == "render-only":
         render_history_md(state)
-        render_iphone_dashboard(state, hours_left)
-        print("Rendered dashboard only.")
+        render_galaxy_dashboard(state)
+        print("Rendered Galaxy Mission-Control dashboard.")
         return
 
     if args.mode == "full":
         for i in range(len(AGENTS)):
             n, m, _ = run_one_agent(state, i, hours_left, ist_str)
             print(f"FULL [{i+1}/{len(AGENTS)}] {n} -> {m}")
-        title = f"Trust-Edge FULL 8-Agent Run Complete ({hours_left}h left)"
-        body = f"All 8 agents refreshed at {ist_str}. Open your GitHub Pages live dashboard on iPhone 13!"
+        title = f"Trust-Edge FULL 8-Agent Galaxy Complete ({hours_left}h to 28 Dec 5 PM)"
+        body = f"All 8 agents finished at {ist_str}. Open your live Galaxy dashboard!"
     else:
         idx = int(state.get("next_agent_idx", 0)) % len(AGENTS)
         name, model_used, text = run_one_agent(state, idx, hours_left, ist_str)
         state["next_agent_idx"] = (idx + 1) % len(AGENTS)
-        title = f"Trust-Edge [{name}] Run #{state['run_count']} ({hours_left}h left)"
+        next_name = AGENTS[state["next_agent_idx"]][0]
+        title = f"Trust-Edge [{name}] Done -> Next: {next_name} ({hours_left}h left)"
         body = f"Model: {model_used}\n\n{text}"
 
+    maybe_send_daily_digest(state, now_utc, ist_str, hours_left)
     save_state(state)
     render_history_md(state)
-    render_iphone_dashboard(state, hours_left)
+    render_galaxy_dashboard(state)
     push_ntfy(title, body)
     print(f"DONE | mode={args.mode} | runs={state['run_count']} | hours_left={hours_left}")
 
