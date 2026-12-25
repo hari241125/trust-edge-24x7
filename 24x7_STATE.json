@@ -1,0 +1,23 @@
+{
+  "run_count": 1,
+  "next_agent_idx": 1,
+  "last_run_ist": "2026-12-25 05:53 PM IST",
+  "last_agent": "research",
+  "last_model": "gemini-3.5-flash-lite (key#1)",
+  "outputs": {
+    "research": {
+      "at_ist": "2026-12-25 05:53 PM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "**RESEARCH BRIEF: Trust-Edge V3 Data Audit**\n\n**1. Vaccine cold-chain problems in India/Tamil Nadu**\n- Temperature excursions and breaches during transport compromise vaccine potency.\n- MISSING: Specific Tamil Nadu spoilage statistics, district-level breakdown, and official MoHFW wastage rates for 2025–2026.\n\n**2. Last-mile carriers & users**\n- Target temperature range: 2°C to 8°C [FILE].\n- Users: Last-mile delivery personnel transporting vaccines in rural or urban healthcare settings.\n- Carrier geometry: Cavity 165 mm diameter x 235 mm, 5.02 L gross capacity, with removable liner and vial trays [FILE]. Full-bore opening 222 mm [FILE]. 70 mm insulated plug with quarter-turn bayonet and twin seals [FILE].\n- Shell: Pentagonal flax composite with white $\\text{BaSO}_4$ coating, at least 15 mm EPP around a double-wall stainless vacuum vessel with thin reflective sheets [FILE].\n- Phase-change material (PCM): CrodaTherm 5 + expanded graphite, 3.71 kg at an assumed 175 kJ/kg [FILE].\n- Electronics (powered by solar tile and LTO cell): Vial-side probe, outside air sensor, Hall lid switch, freeze indicator, and proposed PUF-enabled controller [FILE]. NB-IoT + satellite messaging is a plan only [FILE]. Research ideas only: water + zeolite recharge station; TiNiCuCo elastocaloric cooling [FILE].\n- MISSING: Direct field user interviews, workflow observations, and specific carrier ergonomics data.\n\n**3. Existing carriers & prices**\n- MISSING: Market pricing for standard Indian Universal Immunization Programme (UIP) vaccine carriers, Ice-Lined Refrigerators (ILRs), and competing commercial passive containers.\n\n**4. WHO PQS & Indian requirements**\n- Stage: Concept and 3D model only; heat loads are assumed and not recalculated for the wider neck [FILE].\n- Safety/Testing: Never state a cold hold time or say the carrier is safe for vaccines—it is untested [FILE].\n- MISSING: Specific WHO PQS performance protocols (e.g., E004 series standards), National Cold Chain Centre (NCCE) Pune guidelines, and BIS standards for vaccine transport boxes."
+    }
+  },
+  "logs": [
+    {
+      "run": 1,
+      "at_ist": "2026-12-25 05:53 PM IST",
+      "agent": "research",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "**RESEARCH BRIEF: Trust-Edge V3 Data Audit** **1. Vaccine cold-chain problems in India/Tamil Nadu** - Temperature excursions and breaches during transport compromise vaccine potency. - MISSING: Specific Tamil Nadu spoila"
+    }
+  ]
+}
