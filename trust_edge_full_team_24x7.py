@@ -512,7 +512,8 @@ def render_galaxy_dashboard(state: dict) -> None:
 
     <div class="actions">
       <button class="btn btn-warp" id="warpBtn">✦ Galaxy Finish Burst</button>
-      <a class="btn btn-alt" href="trust_edge_3d.html">🧊 3D Concept</a>
+      <a class="btn btn-alt" href="trust_edge_3d.html?v=2">🧊 3D Concept</a>
+      <a class="btn btn-alt" href="final_pitch_pack.html">📄 PDF Report</a>
       <a class="btn btn-run" href="https://github.com/hari241125/trust-edge-24x7/actions" target="_blank" rel="noopener">▶ Trigger Full Run</a>
       <button class="btn btn-alt" id="refreshBtn">↻ Sync Live</button>
     </div>
@@ -603,7 +604,7 @@ function renderUI() {{
       </details>`;
     }}
     return `<details class="acard" id="card-${{esc(a.id)}}"${{openAttr}}>
-      <summary><span><span style="color:${{a.color}}">●</span> ${{esc(a.id)}} · ${{esc(a.role)}}</span><span class="badge b-done">✓ ${{esc(rec.at_ist)}}</span></summary>
+      <summary><span><span style="color:${{a.color}}">●</span> ${{esc(a.id)}} · ${{esc(a.role)}} <span class="mtag" style="margin:0 0 0 4px">v${{esc(rec.version || 1)}}</span></span><span class="badge b-done">✓ ${{esc(rec.at_ist)}}</span></summary>
       <span class="mtag">${{esc(rec.model)}}</span>
       <pre class="out">${{esc(rec.text)}}</pre>
       <button class="copy-btn" data-copy="${{esc(a.id)}}">Copy Deliverable</button>
@@ -917,20 +918,97 @@ def maybe_send_daily_digest(state: dict, now_utc: dt.datetime, ist_str: str, hou
     push_ntfy(f"Trust-Edge 24h Digest ({len(done_ids)}/8 done)", summary, tags="calendar,star")
 
 
+FINAL_HTML_FILE = os.path.join("docs", "final_pitch_pack.html")
+FINAL_MD_FILE = "TRUST_EDGE_FINAL_SUBMISSION.md"
+
+
+def generate_final_bundle(state: dict, ist_str: str) -> None:
+    outputs = state.get("outputs", {})
+    md_parts = [
+        "# Trust-Edge V3 — Final National Startup Awards 6.0 Pitch Pack",
+        f"- **Generated:** {ist_str}",
+        f"- **Deadline:** {DEADLINE_LABEL}",
+        f"- **Total Cloud Runs:** {state.get('run_count', 0)}",
+        "",
+        "> **Disclaimer:** Concept & design study only. Heat loads are NOT recalculated for the wider Ø222 mm neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.",
+        "",
+    ]
+    html_sections = []
+    for name, role, color, mission, _ in AGENTS:
+        rec = outputs.get(name, {})
+        ver = rec.get("version", 1)
+        text = rec.get("text", "MISSING: Not generated yet.")
+        md_parts.append(f"---\n\n## {name.upper()} — {role} (v{ver})\n\n{text}\n")
+        html_sections.append(
+            f"<section class='sec'><div class='sh'><span class='dot' style='background:{color}'></span>"
+            f"<h2>{html.escape(name.upper())} · {html.escape(role)}</h2>"
+            f"<span class='ver'>v{ver}</span></div>"
+            f"<pre>{html.escape(text)}</pre></section>"
+        )
+
+    with open(FINAL_MD_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(md_parts))
+
+    final_html = f"""<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust-Edge V3 · Final Pitch Pack (NSA 6.0)</title>
+<style>
+body{{margin:0;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111827;background:#f8fafc;line-height:1.5}}
+.wrap{{max-width:860px;margin:0 auto}}
+.hdr{{background:#0f172a;color:#fff;padding:22px 26px;border-radius:16px;margin-bottom:20px}}
+.hdr h1{{margin:0 0 6px;font-size:24px;color:#fb923c}}.hdr p{{margin:0;font-size:13px;color:#cbd5e1}}
+.actions{{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}}
+.btn{{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}}
+.bp{{background:#fb923c;color:#111}}.bs{{background:#334155;color:#fff}}
+.warn{{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;padding:12px 16px;border-radius:12px;font-size:12.5px;margin-bottom:18px}}
+.sec{{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin-bottom:14px;page-break-inside:avoid}}
+.sh{{display:flex;align-items:center;gap:10px;margin-bottom:10px}}.dot{{width:10px;height:10px;border-radius:50%}}
+.sh h2{{margin:0;font-size:16px;flex:1}}.ver{{font-size:11px;font-weight:700;background:#e2e8f0;padding:3px 9px;border-radius:999px}}
+pre{{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;line-height:1.5;color:#1f2937}}
+@media print{{body{{background:#fff;padding:0}}.actions{{display:none}}.hdr{{background:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
+</style></head><body><div class="wrap">
+<div class="hdr"><h1>Trust-Edge V3 · Final Pitch Pack (NSA 6.0)</h1>
+<p>Self-improved across {state.get('run_count', 0)} cloud runs · Generated {html.escape(ist_str)} · Deadline: {html.escape(DEADLINE_LABEL)}</p>
+<div class="actions"><button class="btn bp" onclick="window.print()">Print / Save as PDF</button><a class="btn bs" href="index.html">← Galaxy HQ</a><a class="btn bs" href="trust_edge_3d.html?v=2">🧊 3D Concept</a></div></div>
+<div class="warn"><b>Honest Stage Notice:</b> Concept &amp; 3D design study only. Heat loads are not recalculated for the Ø222 mm wide neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.</div>
+{''.join(html_sections)}
+</div></body></html>"""
+    os.makedirs("docs", exist_ok=True)
+    with open(FINAL_HTML_FILE, "w", encoding="utf-8") as f:
+        f.write(final_html)
+
+
 def run_one_agent(state: dict, idx: int, hours_left: int, ist_str: str) -> tuple[str, str, str]:
     name, role, _, _, task = AGENTS[idx]
-    prior_context = ""
-    if name == "qa" and state.get("outputs"):
-        prior_context = "\n\nPRIOR AGENT OUTPUTS TO AUDIT:\n" + "\n\n".join(
-            f"[{k}]: {v['text'][:600]}" for k, v in state["outputs"].items() if k != "qa"
+    prev_rec = state.get("outputs", {}).get(name)
+    prev_ver = int(prev_rec.get("version", 1)) if prev_rec else 0
+    new_ver = prev_ver + 1
+
+    # Self-improvement context: own previous draft + latest QA audit + latest judge critique!
+    context_parts = []
+    if prev_rec and prev_rec.get("text"):
+        context_parts.append(
+            f"\n\nYOUR PREVIOUS OUTPUT (v{prev_ver}) — UPGRADE THIS TO v{new_ver}:\n"
+            f"{prev_rec['text'][:1800]}\n"
+            "INSTRUCTION: Do NOT discard strong verified facts. Keep everything accurate and improve ONLY clarity, depth, structure, and weak points. End with one line: `CHANGELOG: <what improved over v" + str(prev_ver) + ">`."
         )
-    elif name in ("evaluator", "pitch", "business") and state.get("outputs", {}).get("research"):
-        prior_context = "\n\nRESEARCH NOTES:\n" + state["outputs"]["research"]["text"][:800]
+    if name == "qa" and state.get("outputs"):
+        context_parts.append("\n\nLATEST AGENT OUTPUTS TO AUDIT:\n" + "\n\n".join(
+            f"[{k} v{v.get('version', 1)}]: {v['text'][:550]}" for k, v in state["outputs"].items() if k != "qa"
+        ))
+    else:
+        qa_rec = state.get("outputs", {}).get("qa")
+        if qa_rec and qa_rec.get("text"):
+            context_parts.append(f"\n\nLATEST QA FEEDBACK (fix any issues affecting `{name}`):\n{qa_rec['text'][:700]}")
+        if name in ("pitch", "business", "tech") and state.get("outputs", {}).get("evaluator"):
+            context_parts.append(f"\n\nLATEST JUDGE CRITIQUE (strengthen weak marks):\n{state['outputs']['evaluator']['text'][:650]}")
+        if name in ("evaluator", "pitch", "business") and state.get("outputs", {}).get("research"):
+            context_parts.append(f"\n\nRESEARCH NOTES:\n{state['outputs']['research']['text'][:650]}")
 
     prompt = (
         f"You are `{name}` ({role}) on the Trust-Edge student startup team. "
-        f"Internal finish deadline: {DEADLINE_LABEL} ({hours_left}h remaining) before the NSA 6.0 pitch on 29 Dec 2026.\n"
-        f"Time: {ist_str}\n\nTASK:\n{task}{prior_context}\n{SHARED_BLOCK}"
+        f"Output version: v{new_ver}. Internal finish deadline: {DEADLINE_LABEL} ({hours_left}h remaining) before the NSA 6.0 pitch on 29 Dec 2026.\n"
+        f"Time: {ist_str}\n\nTASK:\n{task}{''.join(context_parts)}\n{SHARED_BLOCK}"
     )
     # Let GPT lead evaluator, business & pitch; Gemini leads research, tech, coder, creative & qa (with mutual fallback!)
     prefer_gpt = name in ("evaluator", "business", "pitch")
@@ -939,10 +1017,12 @@ def run_one_agent(state: dict, idx: int, hours_left: int, ist_str: str) -> tuple
     state["last_run_ist"] = ist_str
     state["last_agent"] = name
     state["last_model"] = model_used
-    state.setdefault("outputs", {})[name] = {"at_ist": ist_str, "model": model_used, "text": text}
+    state.setdefault("outputs", {})[name] = {
+        "at_ist": ist_str, "model": model_used, "version": new_ver, "text": text,
+    }
     snippet = " ".join(text.replace("\n", " ").split())[:220]
     state.setdefault("logs", []).insert(0, {
-        "run": state["run_count"], "at_ist": ist_str, "agent": name, "model": model_used, "snippet": snippet,
+        "run": state["run_count"], "at_ist": ist_str, "agent": f"{name} v{new_ver}", "model": model_used, "snippet": snippet,
     })
     state["logs"] = state["logs"][:48]
     return name, model_used, text
@@ -961,7 +1041,12 @@ def main() -> None:
     if args.mode == "render-only":
         render_history_md(state)
         render_galaxy_dashboard(state)
-        print("Rendered Galaxy Mission-Control dashboard.")
+        generate_final_bundle(state, ist_str)
+        print("Rendered Galaxy Mission-Control dashboard + Final Pitch Pack.")
+        return
+
+    if state.get("finalized") and args.mode == "pulse":
+        print("Deadline reached and final bundle already generated; standing by.")
         return
 
     if args.mode == "full":
@@ -982,6 +1067,15 @@ def main() -> None:
         body = f"Model: {model_used}\n\n{text}"
 
     maybe_send_daily_digest(state, now_utc, ist_str, hours_left)
+    generate_final_bundle(state, ist_str)
+    if hours_left == 0 and not state.get("finalized"):
+        state["finalized"] = True
+        push_ntfy(
+            "DEADLINE REACHED - Trust-Edge Final Pitch Pack Ready!",
+            "Open your printable final report: https://hari241125.github.io/trust-edge-24x7/final_pitch_pack.html",
+            tags="tada,rocket",
+            click_url="https://hari241125.github.io/trust-edge-24x7/final_pitch_pack.html",
+        )
     save_state(state)
     render_history_md(state)
     render_galaxy_dashboard(state)
