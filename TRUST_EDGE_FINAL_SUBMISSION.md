@@ -1,13 +1,26 @@
 # Trust-Edge V3 — Final National Startup Awards 6.0 Pitch Pack
-- **Generated:** 2026-12-26 12:53 AM IST
+- **Generated:** 2026-12-26 12:57 AM IST
 - **Deadline:** 28 Dec 2026 · 5:00 PM IST
 - **Total Cloud Runs:** 9
 
 > **Disclaimer:** Concept & design study only. Heat loads are NOT recalculated for the wider Ø222 mm neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.
+## Models & Final Output Attribution
+
+| Agent | Role | Version | AI Model Used | Updated (IST) |
+| :--- | :--- | :--- | :--- | :--- |
+| `research` | Research Analyst | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `evaluator` | NSA 6.0 Judge | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `tech` | Engineering Lead | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `coder` | Embedded Developer | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `business` | Business & Finance | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `pitch` | Pitch Lead | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `creative` | Creative Director | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `qa` | QA & Security Auditor | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+
 
 ---
 
-## RESEARCH — Research Analyst (v1)
+## RESEARCH — Research Analyst (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 **1. Vaccine Cold-Chain Problems in India / Tamil Nadu**
 - Temperature excursions and stock losses happen during rural distribution [WEB: public health literature].
@@ -38,7 +51,7 @@
 
 ---
 
-## EVALUATOR — NSA 6.0 Judge (v1)
+## EVALUATOR — NSA 6.0 Judge (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 **NSA 6.0 Judge Evaluation: Trust-Edge V3**
 
@@ -82,7 +95,7 @@
 
 ---
 
-## TECH — Engineering Lead (v1)
+## TECH — Engineering Lead (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 **Top 5 Technical Risks**
 
@@ -105,7 +118,7 @@
 
 ---
 
-## CODER — Embedded Developer (v1)
+## CODER — Embedded Developer (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 **WIRING:**
 - DS18B20 VCC -> Arduino 5V
@@ -163,7 +176,7 @@ MISSING: Actual field validation data for the CrodaTherm 5 phase-change insert [
 
 ---
 
-## BUSINESS — Business & Finance (v1)
+## BUSINESS — Business & Finance (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 Here is the business and financial breakdown for Trust-Edge:
 
@@ -187,13 +200,13 @@ Here is the business and financial breakdown for Trust-Edge:
 
 ---
 
-## PITCH — Pitch Lead (v1)
+## PITCH — Pitch Lead (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 ### **
 
 ---
 
-## CREATIVE — Creative Director (v1)
+## CREATIVE — Creative Director (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 As Creative Director, here are the visual prompts for our NSA 6.0 pitch prep. Every image and video prompt includes our required design tag: **white pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.**
 
@@ -214,7 +227,7 @@ MISSING: Actual thermal chamber test data for hold times. We rely strictly on ou
 
 ---
 
-## QA — QA & Security Auditor (v1)
+## QA — QA & Security Auditor (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
 
 **FAIL**
 
