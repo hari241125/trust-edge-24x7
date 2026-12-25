@@ -1,0 +1,42 @@
+name: Trust-Edge 24x7 Full Team (Laptop OFF • $0)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'pulse (1 next agent) or full (all 8 agents)'
+        required: true
+        default: 'pulse'
+        type: choice
+        options:
+          - pulse
+          - full
+
+permissions:
+  contents: write
+
+jobs:
+  run_team:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Run Trust-Edge 24/7 Agent Team
+        env:
+          GEMINI_KEY_1: ${{ secrets.GEMINI_KEY_1 }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_2 }}
+          GEMINI_KEY_3: ${{ secrets.GEMINI_KEY_3 }}
+          GEMINI_KEY_4: ${{ secrets.GEMINI_KEY_4 }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 trust_edge_full_team_24x7.py --mode="${{ github.event.inputs.mode || 'pulse' }}"
+
+      - name: Save live iPhone dashboard & 24h logs
+        run: |
+          git config user.name "trust-edge-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add 24x7_STATE.json 24x7_HISTORY.md docs/index.html
+          git diff --cached --quiet || git commit -m "24/7 update $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
