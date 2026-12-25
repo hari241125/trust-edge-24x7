@@ -39,9 +39,22 @@
   <button id="btnSpin" class="on">Auto-Spin</button>
   <button id="btnReset">Reset</button>
 </div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
-import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import { OrbitControls } from 'https://unpkg.com/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+window.addEventListener('error', (ev) => {
+  const box = document.getElementById('info');
+  if (box) { box.innerHTML = '<b>3D Load Error</b>' + (ev.message || 'Check network/WebGL'); box.style.display = 'block'; }
+});
 
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
