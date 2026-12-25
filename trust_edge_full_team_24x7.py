@@ -151,19 +151,19 @@ def run_llm(prompt: str, key_offset: int = 0, prefer_gpt: bool = False) -> tuple
         if OPENAI_API_KEY:
             try:
                 return "openai/gpt-6.3-astra", call_openai_responses(OPENAI_API_KEY, "gpt-6.3-astra", prompt)
-            except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+            except Exception as e:
                 last_err = f"openai/gpt-6.3-astra: {e}"
             for m in ("gpt-4o-mini", "gpt-4.1-mini"):
                 try:
                     return f"openai/{m}", call_openai_compat("https://api.openai.com/v1", OPENAI_API_KEY, m, prompt)
-                except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+                except Exception as e:
                     last_err = f"openai/{m}: {e}"
         # 2) FREE GitHub Models GPT (included in GitHub Actions with models: read!)
         if GH_MODELS_TOKEN:
             for m in ("openai/gpt-4o-mini", "openai/gpt-4.1-mini"):
                 try:
                     return f"gh-models/{m}", call_openai_compat("https://models.github.ai/inference", GH_MODELS_TOKEN, m, prompt)
-                except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+                except Exception as e:
                     last_err = f"gh-models/{m}: {e}"
         return None
 
@@ -176,12 +176,12 @@ def run_llm(prompt: str, key_offset: int = 0, prefer_gpt: bool = False) -> tuple
         # or try 1 fast Helium probe (10s) then immediate Flash Lite across all keys!
         try:
             return f"gemini-4-helium (key#1)", call_gemini(rotated[0], "gemini-4-helium", prompt, timeout_s=10)
-        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+        except Exception as e:
             last_err = f"gemini-4-helium: {e}"
         for idx, k in enumerate(rotated):
             try:
                 return f"gemini-3.5-flash-lite (key#{idx + 1})", call_gemini(k, "gemini-3.5-flash-lite", prompt, timeout_s=20)
-            except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+            except Exception as e:
                 last_err = f"gemini-3.5-flash-lite key#{idx + 1}: {e}"
         return None
 
