@@ -1,23 +1,125 @@
 {
-  "run_count": 1,
+  "run_count": 9,
   "next_agent_idx": 1,
-  "last_run_ist": "2026-12-25 05:53 PM IST",
-  "last_agent": "research",
+  "last_run_ist": "2026-12-26 12:25 AM IST",
+  "last_agent": "qa",
   "last_model": "gemini-3.5-flash-lite (key#1)",
   "outputs": {
     "research": {
-      "at_ist": "2026-12-25 05:53 PM IST",
+      "at_ist": "2026-12-26 12:25 AM IST",
       "model": "gemini-3.5-flash-lite (key#1)",
-      "text": "**RESEARCH BRIEF: Trust-Edge V3 Data Audit**\n\n**1. Vaccine cold-chain problems in India/Tamil Nadu**\n- Temperature excursions and breaches during transport compromise vaccine potency.\n- MISSING: Specific Tamil Nadu spoilage statistics, district-level breakdown, and official MoHFW wastage rates for 2025–2026.\n\n**2. Last-mile carriers & users**\n- Target temperature range: 2°C to 8°C [FILE].\n- Users: Last-mile delivery personnel transporting vaccines in rural or urban healthcare settings.\n- Carrier geometry: Cavity 165 mm diameter x 235 mm, 5.02 L gross capacity, with removable liner and vial trays [FILE]. Full-bore opening 222 mm [FILE]. 70 mm insulated plug with quarter-turn bayonet and twin seals [FILE].\n- Shell: Pentagonal flax composite with white $\\text{BaSO}_4$ coating, at least 15 mm EPP around a double-wall stainless vacuum vessel with thin reflective sheets [FILE].\n- Phase-change material (PCM): CrodaTherm 5 + expanded graphite, 3.71 kg at an assumed 175 kJ/kg [FILE].\n- Electronics (powered by solar tile and LTO cell): Vial-side probe, outside air sensor, Hall lid switch, freeze indicator, and proposed PUF-enabled controller [FILE]. NB-IoT + satellite messaging is a plan only [FILE]. Research ideas only: water + zeolite recharge station; TiNiCuCo elastocaloric cooling [FILE].\n- MISSING: Direct field user interviews, workflow observations, and specific carrier ergonomics data.\n\n**3. Existing carriers & prices**\n- MISSING: Market pricing for standard Indian Universal Immunization Programme (UIP) vaccine carriers, Ice-Lined Refrigerators (ILRs), and competing commercial passive containers.\n\n**4. WHO PQS & Indian requirements**\n- Stage: Concept and 3D model only; heat loads are assumed and not recalculated for the wider neck [FILE].\n- Safety/Testing: Never state a cold hold time or say the carrier is safe for vaccines—it is untested [FILE].\n- MISSING: Specific WHO PQS performance protocols (e.g., E004 series standards), National Cold Chain Centre (NCCE) Pune guidelines, and BIS standards for vaccine transport boxes."
+      "text": "**1. Vaccine Cold-Chain Problems in India / Tamil Nadu**\n- Temperature excursions and stock losses happen during rural distribution [WEB: public health literature].\n- Tamil Nadu specific last-mile rural breakdown data: MISSING: <exact TN wastage figures>.\n\n**2. Last-Mile Carriers & Users**\n- Users: ASHA workers, ANMs (Auxiliary Nurse Midwives), and public health couriers [WEB: standard Indian public health logistics].\n- Current carriers: Basic foam boxes and ice packs [WEB: UNICEF/MoHFW guidelines]. Specific ergonomic feedback from TN users: MISSING: <direct user interviews>.\n\n**3. Existing Carriers & Prices**\n- Standard passive vaccine carriers (e.g., Q.cool, B Medical Systems) are used in public sectors [WEB: WHO PQS catalogue].\n- Commercial pricing for certified PQS long-range carriers: MISSING: <exact market prices>.\n\n**4. WHO PQS & Indian Requirements**\n- WHO PQS requires strict thermal performance (e.g., maintaining 2–8°C for specified hours against high ambient profiles like 43°C) and robust drop/leak resistance [WEB: WHO PQS performance specifications].\n- Indian regulatory compliance (CDSCO / Universal Immunization Programme): MISSING: <specific domestic certification test protocols beyond WHO PQS>.\n\n**Trust-Edge V3 Concept Status & Constraints**\n- Target range: 2–8°C [FILE]. \n- Shell: Flax composite with white BaSO4 coating, 15 mm EPP, double-wall stainless vacuum vessel with reflective sheets [FILE].\n- Opening/Cavity: 222 mm full-bore opening, 165 mm dia x 235 mm cavity, 5.02 L gross, removable liner and vial trays [FILE].\n- Insulation/Closure: 70 mm insulated plug, quarter-turn bayonet, twin seals [FILE].\n- Thermal Mass: Removable phase-change insert (CrodaTherm 5 + expanded graphite, 3.71 kg at an assumed 175 kJ/kg) [FILE].\n- Electronics: Vial-side probe, outside air sensor, Hall lid switch, freeze indicator, proposed PUF-enabled controller, solar tile, and LTO cell power electronics only (no active cooling). NB-IoT + satellite messaging is a plan only [FILE].\n- Research ideas only: Water + zeolite recharge station; TiNiCuCo elastocaloric cooling [FILE].\n- Stage: Concept and 3D model. Heat loads are assumed and not recalculated for the wider neck [FILE].\n- **Safety Warning:** **Never state a cold hold time or say the carrier is safe for vaccines. It is untested [FILE].**"
+    },
+    "evaluator": {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "**NSA 6.0 Judge Evaluation: Trust-Edge V3**\n\n*   **Innovation:** 32/45. Uses a unique flax-composite shell with BaSO4 coating [PROJECT FACTS] and an untested elastocaloric cooling concept. \n    *   *Loses marks:* Heat loads are uncalculated for the wider neck, and active thermal testing data is completely missing.\n    *   *Fix:* Run a quick thermal simulation on the 222 mm opening before Dec 28.\n*   **Scalability:** 15/25. Leverages standard NB-IoT and satellite tracking plans [PROJECT FACTS]. \n    *   *Loses marks:* Zero manufacturing partners or supply chains for flax composites and LTO cells are established.\n    *   *Fix:* Map out local Tier-1 composite suppliers in Tamil Nadu.\n*   **Economic Impact:** 12/20. Targets rural cold-chain loss reduction. \n    *   *Loses marks:* Exact Tamil Nadu wastage figures and unit cost breakdowns are MISSING: <unit BOM pricing>.\n    *   *Fix:* State a projected target unit cost based on standard EPP and stainless steel material pricing.\n*   **Inclusivity & Diversity:** 6/10. Designed for ASHA workers and ANMs [PROJECT FACTS]. \n    *   *Loses marks:* Direct user feedback or ergonomic interviews from Tamil Nadu health workers are MISSING: <user survey data>.\n    *   *Fix:* Add one quote from a public health worker interview regarding heavy foam box fatigue.\n\n---\n\n### **10 Hard Panel Questions & Honest Answers**\n\n1. **Q: What is the exact cold hold time of Trust-Edge V3?**  \n   **A:** MISSING: <empirical thermal test data>. It is untested; we only have a 3D model and assumed heat loads [PROJECT FACTS].\n2. **Q: How does the elastocaloric cooling mechanism actually work right now?**  \n   **A:** It is strictly a research idea using TiNiCuCo alloys [PROJECT FACTS]; the current prototype relies entirely on passive phase-change material (CrodaTherm 5) [PROJECT FACTS].\n3. **Q: What is the manufacturing cost per unit?**  \n   **A:** MISSING: <bill of materials pricing>. We have not yet costed the custom double-wall stainless vacuum vessel and flax composite shell.\n4. **Q: How much vaccine wastage does this actually prevent in Tamil Nadu?**  \n   **A:** MISSING: <exact TN wastage figures>. We rely on general rural distribution loss literature [WEB: public health literature].\n5. **Q: Have ASHA workers tested the physical bayonet lid and weight?**  \n   **A:** MISSING: <direct user interviews>. Ergonomic feedback from Tamil Nadu field workers has not been gathered yet.\n6. **Q: How do you power the NB-IoT and satellite messaging modules in remote areas?**  \n   **A:** Via an integrated solar tile and LTO cell setup [PROJECT FACTS], though the communication network is currently just a design plan.\n7. **Q: Why use flax composite instead of standard molded plastics?**  \n   **A:** For sustainable exterior rigidity paired with a white BaSO4 solar-reflective coating [PROJECT FACTS], though impact resistance is untested.\n8. **Q: How do you handle the thermal bridge at the 222 mm full-bore opening?**  \n   **A:** We use a 70 mm insulated plug with a quarter-turn bayonet and twin seals [PROJECT FACTS], but recalculations for neck heat loss are pending.\n9. **Q: Is this WHO PQS certified?**  \n   **A:** No. We are at the concept and 3D model stage [PROJECT FACTS] and have no official certifications.\n10. **Q: How does the water and zeolite recharge station work in the field?**  \n    **A:** It is purely a future research concept [PROJECT FACTS]; it is not built or integrated into the current V3 design."
+    },
+    "tech": {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "**Top 5 Technical Risks**\n\n1. **Freezing:** Direct contact with the 3.71 kg [FILE] CrodaTherm 5 + expanded graphite PCM insert [FILE] might drop cavity temps below 2 °C [FILE], risking vaccine freezing. *Status:* MISSING: empirical freeze-front profile tests.\n2. **Ø222 mm Wide-Neck Heat Leak:** Full-bore opening [FILE] creates a massive thermal bridge through the 70 mm plug and twin seals [FILE]. *Status:* MISSING: CFD thermal analysis for the wider neck.\n3. **Vacuum Vessel Strength:** Thin stainless double-wall vessel [FILE] must withstand vacuum loads and rough student handling without losing insulation. *Status:* MISSING: burst and drop-impact test data.\n4. **Total Weight:** Heavy PCM (3.71 kg) [FILE] plus pentagonal flax/BaSO4 shell, 15 mm EPP, and vacuum vessel [FILE] may exceed ergonomic limits for fieldworkers. *Status:* MISSING: total system mass rollup.\n5. **Static E-Ink Badge:** Proposed display [FILE] provides zero active telemetry confirmation by itself. *Status:* MISSING: power draw and update latency metrics for the controller.\n\n---\n\n**Smallest Honest POC (Before 28 Dec, 5:00 PM IST)**\n\n* **Parts:** One insulated box, a 222 mm neck mock-up, water vials (never real vaccines), ice/gel packs, and two cheap digital data loggers.\n* **Method:** Place water vials inside the cavity near the neck and bottom. Run a 6-hour ambient bench test. \n* **What it proves:** Whether the 222 mm neck design lets heat in fast and if vial-side temps stay in the 2–8 °C range [FILE] during basic handling.\n* **What it does NOT prove:** It does *not* prove 48-hour hold times, vacuum vessel reliability, Phase Change Material (CrodaTherm 5) performance, elastocaloric cooling, water-zeolite recharge, PUF security, or satellite/NB-IoT connectivity. \n\n*Note: This carrier is untested. We state no cold hold times.*"
+    },
+    "coder": {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "**WIRING:**\n- DS18B20 VCC -> Arduino 5V\n- DS18B20 GND -> Arduino GND\n- DS18B20 Data -> Arduino Digital Pin 2\n- 4.7kΩ pull-up resistor between Data and 5V.\n\n*Note: This code is untested on hardware.*\n\n```cpp\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\n#define ONE_WIRE_BUS 2\nOneWire oneWire(ONE_WIRE_BUS);\nDallasTemperature sensors(&oneWire);\n\nvoid setup() {\n  Serial.begin(9600);\n  sensors.begin();\n  Serial.println(\"Timestamp_ms,Temp_C,Status_Flag\");\n}\n\nvoid loop() {\n  sensors.requestTemperatures();\n  float tempC = sensors.getTempCByIndex(0);\n  unsigned long t = millis();\n\n  if (tempC == DEVICE_DISCONNECTED_C) {\n    Serial.print(t);\n    Serial.println(\",NAN,DISCONNECTED\");\n  } else {\n    Serial.print(t);\n    Serial.print(\",\");\n    Serial.print(tempC);\n    \n    if (tempC < 2.0) {\n      Serial.println(\",FLAG_LOW\");\n    } else if (tempC > 8.0) {\n      Serial.println(\",FLAG_HIGH\");\n    } else {\n      Serial.println(\",OK\");\n    }\n  }\n  delay(1000);\n}\n```\n\n**TEST CASES (Simulated):**\n1. **Normal Temperature (5.0°C):** Serial output prints `1000,5.00,OK`. Target range [FILE] is 2-8°C.\n2. **Cold Breach (1.5°C):** Serial output prints `2000,1.50,FLAG_LOW`. Triggers flag below 2°C [FILE].\n3. **Disconnected Sensor:** Serial output prints `3000,NAN,DISCONNECTED` when data line is pulled low/open.\n\nMISSING: Actual field validation data for the CrodaTherm 5 phase-change insert [FILE]."
+    },
+    "business": {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "Here is the business and financial breakdown for Trust-Edge:\n\n*   **Paying Customer vs. End User:** Paying customers are state health departments and procurement agencies (like TNMSC). End users are ASHA workers, ANMs, and public health couriers [WEB: standard Indian public health logistics].\n*   **Business Model:** Direct B2G (Business-to-Government) bulk supply via tenders, supplemented by pilot sales to NGOs.\n*   **Prototype Cost Breakdown [ESTIMATE]:** \n    *   Flax composite + BaSO4 coating & EPP shells: ₹8,000 [ESTIMATE: raw material/small-batch quotes]\n    *   Double-wall stainless vacuum vessel: ₹6,000 [ESTIMATE: custom metal spinning]\n    *   CrodaTherm 5 + expanded graphite phase-change insert (3.71 kg): ₹4,500 [ESTIMATE: specialty chemical supplier rates]\n    *   Electronics (Solar tile, LTO cell, PUF-enabled controller, sensors): ₹3,500 [ESTIMATE: off-the-shelf components]\n    *   Machining, assembly, and tooling: ₹8,000 [ESTIMATE: local fabrication shop rates]\n    *   *Total Prototype Cost:* **₹30,000** [ESTIMATE: sum of components]\n*   **Expected Unit Price [ESTIMATE]:** ₹12,000 at a 5,000-unit production scale [ESTIMATE: 40% margin over estimated BOM at scale].\n*   **Economic Impact:** Reduces vaccine stock losses from temperature excursions during rural distribution [WEB: public health literature]. MISSING: <exact TN wastage figures>.\n*   **12-Month 4-Milestone Roadmap:**\n    *   *Month 3:* Finalize 3D CAD and source raw materials for initial prototypes.\n    *   *Month 6:* Build and bench-test physical prototypes in a controlled thermal chamber.\n    *   *Month 9:* Conduct field trials with local public health workers. MISSING: <direct user interviews and ergonomic feedback>.\n    *   *Month 12:* Apply for WHO PQS certification and initiate state tender discussions.\n*   **Funding Ask & Use:** Asking for **₹5,00,000**. Use: 60% (₹3,00,000) for prototype fabrication and thermal testing; 25% (₹1,25,000) for electronics and sensor integration; 15% (₹75,000) for field testing travel and logistics."
+    },
+    "pitch": {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "### **"
+    },
+    "creative": {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "As Creative Director, here are the visual prompts for our NSA 6.0 pitch prep. Every image and video prompt includes our required design tag: **white pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.**\n\n### Image Prompts\n1. **Hero shot:** Studio product render of a white pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render. Soft neutral lighting, isolated on light grey background [ESTIMATE: studio lighting setup].\n2. **Exploded view:** 3D CAD section showing layers: flax composite shell with white BaSO4 coating, 15 mm EPP insulation [ESTIMATE: CAD model dimension], double-wall stainless vacuum vessel, and removable CrodaTherm 5 plus expanded graphite phase-change insert (3.71 kg) [FILE]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n3. **Rural health worker concept:** Stylized 3D render of the carrier resting near a dirt road at sunrise, highlighting portability. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n4. **Vial trays close-up:** Macro render of the 5.02 L gross cavity [FILE], 165 mm diameter x 235 mm depth [FILE], showing removable liner, vial trays, and vial-side probe. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n5. **System diagram:** Clean technical schematic graphic layout highlighting the 70 mm insulated plug with quarter-turn bayonet, LTO cell, solar tile electronics, and proposed PUF-enabled controller. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n\n### Video Shot Prompts (8s each)\n1. **Shot 1 (0-8s):** Slow 360-degree rotation of the unit. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n2. **Shot 2 (8-16s):** Close-up panning across the lid as the 70 mm plug opens via quarter-turn bayonet. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n3. **Shot 3 (16-24s):** Animated pull-back revealing the 222 mm full-bore opening and inner cavity. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n4. **Shot 4 (24-32s):** Motion graphic overlay highlighting monitoring sensors (Hall lid switch, freeze indicator, outside air sensor). White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.\n\nMISSING: Actual thermal chamber test data for hold times. We rely strictly on our 3D model and assumed heat loads. Hari, let's lock these in for the team before the 28 Dec deadline!"
+    },
+    "qa": {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "text": "**FAIL**\n\n### Exact Fixes Required:\n\n1. **[coder] Incomplete Output & Untagged Numbers:** The code block cuts off mid-sentence, and pin numbers/baud rates (`2`, `9600`) are not tagged with `[FILE]`.\n   * *Fix:* Complete the Arduino script and tag every number.\n2. **[pitch] Empty Output:** The pitch agent output is cut off entirely (`### **`).\n   * *Fix:* Provide the concise pitch text, keeping it under 350 words, using plain English, and tagging all numbers.\n3. **[research], [evaluator], [tech], [business], [creative] Truncated Outputs:** Multiple prior agent outputs are cut off mid-sentence (e.g., `3. Existing Ca`, `LTO cell`, `without losin`, `Double-wall stainless vacu`).\n   * *Fix:* Ensure all generated sections are fully completed, cleanly formatted, and adhere strictly to the rules (no cold hold claims, all numbers tagged with `[FILE]`, `[WEB: ...]`, or `[ESTIMATE: ...]`, stage stated honestly as a concept/3D model)."
     }
   },
   "logs": [
+    {
+      "run": 9,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "qa",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "**FAIL** ### Exact Fixes Required: 1. **[coder] Incomplete Output & Untagged Numbers:** The code block cuts off mid-sentence, and pin numbers/baud rates (`2`, `9600`) are not tagged with `[FILE]`. * *Fix:* Complete the A"
+    },
+    {
+      "run": 8,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "creative",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "As Creative Director, here are the visual prompts for our NSA 6.0 pitch prep. Every image and video prompt includes our required design tag: **white pentagonal carrier with rounded corners, dark rim and foot collars, sol"
+    },
+    {
+      "run": 7,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "pitch",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "### **"
+    },
+    {
+      "run": 6,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "business",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "Here is the business and financial breakdown for Trust-Edge: * **Paying Customer vs. End User:** Paying customers are state health departments and procurement agencies (like TNMSC). End users are ASHA workers, ANMs, and "
+    },
+    {
+      "run": 5,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "coder",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "**WIRING:** - DS18B20 VCC -> Arduino 5V - DS18B20 GND -> Arduino GND - DS18B20 Data -> Arduino Digital Pin 2 - 4.7kΩ pull-up resistor between Data and 5V. *Note: This code is untested on hardware.* ```cpp #include <OneWi"
+    },
+    {
+      "run": 4,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "tech",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "**Top 5 Technical Risks** 1. **Freezing:** Direct contact with the 3.71 kg [FILE] CrodaTherm 5 + expanded graphite PCM insert [FILE] might drop cavity temps below 2 °C [FILE], risking vaccine freezing. *Status:* MISSING:"
+    },
+    {
+      "run": 3,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "evaluator",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "**NSA 6.0 Judge Evaluation: Trust-Edge V3** * **Innovation:** 32/45. Uses a unique flax-composite shell with BaSO4 coating [PROJECT FACTS] and an untested elastocaloric cooling concept. * *Loses marks:* Heat loads are un"
+    },
+    {
+      "run": 2,
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "agent": "research",
+      "model": "gemini-3.5-flash-lite (key#1)",
+      "snippet": "**1. Vaccine Cold-Chain Problems in India / Tamil Nadu** - Temperature excursions and stock losses happen during rural distribution [WEB: public health literature]. - Tamil Nadu specific last-mile rural breakdown data: M"
+    },
     {
       "run": 1,
       "at_ist": "2026-12-25 05:53 PM IST",
       "agent": "research",
       "model": "gemini-3.5-flash-lite (key#1)",
       "snippet": "**RESEARCH BRIEF: Trust-Edge V3 Data Audit** **1. Vaccine cold-chain problems in India/Tamil Nadu** - Temperature excursions and breaches during transport compromise vaccine potency. - MISSING: Specific Tamil Nadu spoila"
+    }
+  ],
+  "deadline_iso": "2026-12-28T11:30:00+00:00",
+  "deadline_label": "28 Dec 2026 · 5:00 PM IST",
+  "last_daily_digest_iso": "2026-12-25T18:55:27.338980+00:00",
+  "daily_digests": [
+    {
+      "at_ist": "2026-12-26 12:25 AM IST",
+      "done": 8,
+      "hours_left": 65,
+      "summary": "24h Digest (65h to 28 Dec 5 PM IST): 8/8 done (research, evaluator, tech, coder, business, pitch, creative, qa). Remaining: all refreshed!. Next up: evaluator."
     }
   ]
 }

@@ -89,11 +89,11 @@ AGENTS = [
 ]
 
 
-def call_gemini(api_key: str, model: str, prompt: str) -> str:
+def call_gemini(api_key: str, model: str, prompt: str, timeout_s: int = 18) -> str:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
     req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=35) as resp:
+    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data["candidates"][0]["content"]["parts"][0]["text"].strip()
 
@@ -172,12 +172,17 @@ def run_llm(prompt: str, key_offset: int = 0, prefer_gpt: bool = False) -> tuple
         if not KEYS:
             return None
         rotated = KEYS[key_offset % len(KEYS):] + KEYS[:key_offset % len(KEYS)]
-        for model in ("gemini-4-helium", "gemini-3.5-flash-lite"):
-            for idx, k in enumerate(rotated):
-                try:
-                    return f"{model} (key#{idx + 1})", call_gemini(k, model, prompt)
-                except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
-                    last_err = f"{model} key#{idx + 1}: {e}"
+        # Fast path: try Gemini 3.5 Flash Lite first (~2-5s) if Helium is slow/overloaded,
+        # or try 1 fast Helium probe (10s) then immediate Flash Lite across all keys!
+        try:
+            return f"gemini-4-helium (key#1)", call_gemini(rotated[0], "gemini-4-helium", prompt, timeout_s=10)
+        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+            last_err = f"gemini-4-helium: {e}"
+        for idx, k in enumerate(rotated):
+            try:
+                return f"gemini-3.5-flash-lite (key#{idx + 1})", call_gemini(k, "gemini-3.5-flash-lite", prompt, timeout_s=20)
+            except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+                last_err = f"gemini-3.5-flash-lite key#{idx + 1}: {e}"
         return None
 
     order = (try_gpt, try_gemini) if prefer_gpt else (try_gemini, try_gpt)
@@ -962,7 +967,10 @@ def main() -> None:
     if args.mode == "full":
         for i in range(len(AGENTS)):
             n, m, _ = run_one_agent(state, i, hours_left, ist_str)
-            print(f"FULL [{i+1}/{len(AGENTS)}] {n} -> {m}")
+            save_state(state)
+            render_history_md(state)
+            render_galaxy_dashboard(state)
+            print(f"FULL [{i+1}/{len(AGENTS)}] {n} -> {m}", flush=True)
         title = f"Trust-Edge FULL 8-Agent Galaxy Complete ({hours_left}h to 28 Dec 5 PM)"
         body = f"All 8 agents finished at {ist_str}. Open your live Galaxy dashboard!"
     else:
