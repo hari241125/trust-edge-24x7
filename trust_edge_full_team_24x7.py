@@ -27,6 +27,11 @@ KEYS = [
         os.environ.get("GEMINI_KEY_BACKUP", ""),
     ] if k.strip()
 ]
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "").strip()
+GH_MODELS_TOKEN = (
+    os.environ.get("GH_MODELS_TOKEN", "").strip()
+    or os.environ.get("GITHUB_TOKEN", "").strip()
+)
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
 STATE_FILE = "24x7_STATE.json"
 HISTORY_FILE = "24x7_HISTORY.md"
@@ -93,18 +98,70 @@ def call_gemini(api_key: str, model: str, prompt: str) -> str:
         return data["candidates"][0]["content"]["parts"][0]["text"].strip()
 
 
-def run_llm(prompt: str, key_offset: int = 0) -> tuple[str, str]:
-    if not KEYS:
-        return "no-key", "MISSING: Add GEMINI_KEY_1..4 in GitHub Repository Secrets to enable live AI runs."
-    rotated = KEYS[key_offset % len(KEYS):] + KEYS[:key_offset % len(KEYS)]
+def call_openai_compat(base_url: str, api_key: str, model: str, prompt: str) -> str:
+    url = base_url.rstrip("/") + "/chat/completions"
+    body = json.dumps({
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.3,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=35) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        return data["choices"][0]["message"]["content"].strip()
+
+
+def run_llm(prompt: str, key_offset: int = 0, prefer_gpt: bool = False) -> tuple[str, str]:
     last_err = "unknown"
-    for model in ("gemini-4-helium", "gemini-3.5-flash-lite"):
-        for idx, k in enumerate(rotated):
-            try:
-                return f"{model} (key#{idx + 1})", call_gemini(k, model, prompt)
-            except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
-                last_err = f"{model} key#{idx + 1}: {e}"
-    return "fallback-offline", f"All Gemini keys temporarily busy ({last_err}). Will retry on next 30-min cycle."
+
+    def try_gpt() -> tuple[str, str] | None:
+        nonlocal last_err
+        # 1) Direct OpenAI API key (when billing credits exist)
+        if OPENAI_API_KEY:
+            for m in ("gpt-4o-mini", "gpt-4.1-mini"):
+                try:
+                    return f"openai/{m}", call_openai_compat("https://api.openai.com/v1", OPENAI_API_KEY, m, prompt)
+                except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+                    last_err = f"openai/{m}: {e}"
+        # 2) FREE GitHub Models GPT (included in GitHub Actions with models: read!)
+        if GH_MODELS_TOKEN:
+            for m in ("openai/gpt-4o-mini", "openai/gpt-4.1-mini"):
+                try:
+                    return f"gh-models/{m}", call_openai_compat("https://models.github.ai/inference", GH_MODELS_TOKEN, m, prompt)
+                except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+                    last_err = f"gh-models/{m}: {e}"
+        return None
+
+    def try_gemini() -> tuple[str, str] | None:
+        nonlocal last_err
+        if not KEYS:
+            return None
+        rotated = KEYS[key_offset % len(KEYS):] + KEYS[:key_offset % len(KEYS)]
+        for model in ("gemini-4-helium", "gemini-3.5-flash-lite"):
+            for idx, k in enumerate(rotated):
+                try:
+                    return f"{model} (key#{idx + 1})", call_gemini(k, model, prompt)
+                except (urllib.error.URLError, urllib.error.HTTPError, KeyError, TimeoutError) as e:
+                    last_err = f"{model} key#{idx + 1}: {e}"
+        return None
+
+    order = (try_gpt, try_gemini) if prefer_gpt else (try_gemini, try_gpt)
+    for fn in order:
+        res = fn()
+        if res:
+            return res
+
+    if not KEYS and not OPENAI_API_KEY and not GH_MODELS_TOKEN:
+        return "no-key", "MISSING: Add GEMINI_KEY_1..4 (and/or OPENAI_API_KEY) in GitHub Repository Secrets."
+    return "fallback-offline", f"All Gemini & GPT providers temporarily busy ({last_err}). Will retry on next 30-min cycle."
 
 
 def load_state() -> dict:
@@ -842,7 +899,9 @@ def run_one_agent(state: dict, idx: int, hours_left: int, ist_str: str) -> tuple
         f"Internal finish deadline: {DEADLINE_LABEL} ({hours_left}h remaining) before the NSA 6.0 pitch on 29 Dec 2026.\n"
         f"Time: {ist_str}\n\nTASK:\n{task}{prior_context}\n{SHARED_BLOCK}"
     )
-    model_used, text = run_llm(prompt, key_offset=state["run_count"] + idx)
+    # Let GPT lead evaluator, business & pitch; Gemini leads research, tech, coder, creative & qa (with mutual fallback!)
+    prefer_gpt = name in ("evaluator", "business", "pitch")
+    model_used, text = run_llm(prompt, key_offset=state["run_count"] + idx, prefer_gpt=prefer_gpt)
     state["run_count"] = int(state.get("run_count", 0)) + 1
     state["last_run_ist"] = ist_str
     state["last_agent"] = name
