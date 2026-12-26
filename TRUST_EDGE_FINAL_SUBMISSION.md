@@ -1,7 +1,7 @@
 # Trust-Edge V3 — Final National Startup Awards 6.0 Pitch Pack
-- **Generated:** 2026-12-26 08:45 AM IST
+- **Generated:** 2026-12-26 03:59 PM IST
 - **Deadline:** 28 Dec 2026 · 5:00 PM IST
-- **Total Cloud Runs:** 12
+- **Total Cloud Runs:** 13
 
 > **Disclaimer:** Concept & design study only. Heat loads are NOT recalculated for the wider Ø222 mm neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.
 ## Models & Final Output Attribution
@@ -12,7 +12,7 @@
 | `evaluator` | NSA 6.0 Judge | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:39 AM IST |
 | `tech` | Engineering Lead | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 04:38 AM IST |
 | `coder` | Embedded Developer | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 08:45 AM IST |
-| `business` | Business & Finance | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `business` | Business & Finance | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 03:59 PM IST |
 | `pitch` | Pitch Lead | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
 | `creative` | Creative Director | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
 | `qa` | QA & Security Auditor | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
@@ -160,27 +160,9 @@ CHANGELOG: Completed code block, explicitly tagged all pin numbers and baud rate
 
 ---
 
-## BUSINESS — Business & Finance (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
+## BUSINESS — Business & Finance (v2 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 03:59 PM IST)
 
-Here is the business and financial breakdown for Trust-Edge:
-
-*   **Paying Customer vs. End User:** Paying customers are state health departments and procurement agencies (like TNMSC). End users are ASHA workers, ANMs, and public health couriers [WEB: standard Indian public health logistics].
-*   **Business Model:** Direct B2G (Business-to-Government) bulk supply via tenders, supplemented by pilot sales to NGOs.
-*   **Prototype Cost Breakdown [ESTIMATE]:** 
-    *   Flax composite + BaSO4 coating & EPP shells: ₹8,000 [ESTIMATE: raw material/small-batch quotes]
-    *   Double-wall stainless vacuum vessel: ₹6,000 [ESTIMATE: custom metal spinning]
-    *   CrodaTherm 5 + expanded graphite phase-change insert (3.71 kg): ₹4,500 [ESTIMATE: specialty chemical supplier rates]
-    *   Electronics (Solar tile, LTO cell, PUF-enabled controller, sensors): ₹3,500 [ESTIMATE: off-the-shelf components]
-    *   Machining, assembly, and tooling: ₹8,000 [ESTIMATE: local fabrication shop rates]
-    *   *Total Prototype Cost:* **₹30,000** [ESTIMATE: sum of components]
-*   **Expected Unit Price [ESTIMATE]:** ₹12,000 at a 5,000-unit production scale [ESTIMATE: 40% margin over estimated BOM at scale].
-*   **Economic Impact:** Reduces vaccine stock losses from temperature excursions during rural distribution [WEB: public health literature]. MISSING: <exact TN wastage figures>.
-*   **12-Month 4-Milestone Roadmap:**
-    *   *Month 3:* Finalize 3D CAD and source raw materials for initial prototypes.
-    *   *Month 6:* Build and bench-test physical prototypes in a controlled thermal chamber.
-    *   *Month 9:* Conduct field trials with local public health workers. MISSING: <direct user interviews and ergonomic feedback>.
-    *   *Month 12:* Apply for WHO PQS certification and initiate state tender discussions.
-*   **Funding Ask & Use:** Asking for **₹5,00,000**. Use: 60% (₹3,00,000) for prototype fabrication and thermal testing; 25% (₹1,25,000) for electronics and sensor integration; 15% (₹75,000) for field testing travel and logistics.
+### **Trust-Edge Business & Financial Model (
 
 ---
 
@@ -230,7 +212,7 @@ MISSING: Actual thermal chamber test data for hold times. We rely strictly on ou
 # Final Results Grouped by AI Model
 
 
-## Model: `gemini-3.5-flash-lite` (2 agent output(s))
+## Model: `gemini-3.5-flash-lite` (3 agent output(s))
 
 ### `tech` (v2 · 2026-12-26 04:38 AM IST)
 
@@ -326,3 +308,7 @@ The unit is sealed via a `70` [FILE] mm insulated plug [FILE], a quarter-turn ba
 We are currently at the concept and `3`D model stage [FILE]. Heat loads are assumed and not yet recalculated for the wider neck [FILE]. We are an `18`+ student innovator team [FILE] of up to `4` members [FILE]. Thank you.
 
 CHANGELOG: Completed code block, explicitly tagged all pin numbers and baud rates with [FILE] tags, and added the required pitch text under 350 words with fully tagged numbers.
+
+### `business` (v2 · 2026-12-26 03:59 PM IST)
+
+### **Trust-Edge Business & Financial Model (
