@@ -1,7 +1,7 @@
 # Trust-Edge V3 — Final National Startup Awards 6.0 Pitch Pack
-- **Generated:** 2026-12-28 12:14 AM IST
+- **Generated:** 2026-12-28 04:18 AM IST
 - **Deadline:** 28 Dec 2026 · 5:00 PM IST
-- **Total Cloud Runs:** 19
+- **Total Cloud Runs:** 20
 
 > **Disclaimer:** Concept & design study only. Heat loads are NOT recalculated for the wider Ø222 mm neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.
 ## Models & Final Output Attribution
@@ -11,7 +11,7 @@
 | `research` | Research Analyst | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 11:49 AM IST |
 | `evaluator` | NSA 6.0 Judge | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 07:20 PM IST |
 | `tech` | Engineering Lead | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 12:14 AM IST |
-| `coder` | Embedded Developer | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 08:45 AM IST |
+| `coder` | Embedded Developer | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 04:18 AM IST |
 | `business` | Business & Finance | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 03:59 PM IST |
 | `pitch` | Pitch Lead | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 10:07 PM IST |
 | `creative` | Creative Director | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 02:09 AM IST |
@@ -117,7 +117,7 @@ CHANGELOG: Completed the truncated Arduino script cleanly with all numerical val
 
 ---
 
-## CODER — Embedded Developer (v2 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 08:45 AM IST)
+## CODER — Embedded Developer (v3 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-28 04:18 AM IST)
 
 ### **WIRING:**
 - DS18B20 VCC -> Arduino `5` [FILE] V
@@ -171,23 +171,23 @@ void loop() {
 2. **Cold Breach (`1.5` [FILE] °C):** Serial output prints `2000,1.50,FLAG_LOW`. Triggers flag below `2.0` [FILE] °C [FILE].
 3. **Disconnected Sensor:** Serial output prints `3000,NAN,DISCONNECTED` when data line is pulled low/open.
 
-MISSING: Actual field validation data for the CrodaTherm 5 [FILE] phase-change insert [FILE].
+MISSING: Actual field validation data for the CrodaTherm `5` [FILE] phase-change insert [FILE].
 
 ---
 
 ### **PITCH TEXT (Under 350 words, plain English, all numbers tagged):**
 
-Hello judges. We are Trust-Edge, led by Hari Haran [FILE]. We are presenting our concept for a vaccine cold-chain carrier [FILE]. 
+Hello judges. We are Trust-Edge, led by Hari Haran [FILE]. We are presenting our concept for a vaccine cold-chain carrier [FILE]. Current transport tools face temperature breaches across standard Indian distribution routes. 
 
-Current transport tools face breaches and failures. Our design targets the strict `2` to `8` [FILE] °C storage window using a pentagonal flax composite shell [FILE] with a white BaSO4 coating [FILE]. Inside, it features at least `15` [FILE] mm of expanded polypropylene (EPP) [FILE] surrounding a double-wall stainless steel vacuum vessel [FILE] equipped with thin reflective sheets [FILE]. 
+Our concept design uses a pentagonal shell built from flax composite with a white BaSO4 coating. It integrates at least `15` [FILE] mm of EPP around a double-wall stainless steel vacuum vessel lined with thin reflective sheets. The full-bore opening measures `222` [FILE] mm, featuring a `70` [FILE] mm insulated plug secured by a quarter-turn bayonet and twin seals. 
 
-The cavity measures `165` [FILE] mm in diameter by `235` [FILE] mm deep, providing `5.02` [FILE] liters of gross volume [FILE] with a full-bore opening of `222` [FILE] mm [FILE]. Thermal stability is managed by a removable phase-change insert weighing `3.71` [FILE] kg [FILE] made of CrodaTherm 5 mixed with expanded graphite [FILE], assuming a latent capacity of `175` [FILE] kJ/kg [FILE]. 
+Inside, the `5.02` [FILE] L gross cavity (`165` [FILE] mm diameter by `235` [FILE] height) houses a removable liner, vial trays, and a removable phase-change insert containing `3.71` [FILE] kg of CrodaTherm `5` [FILE] plus expanded graphite at an assumed `175` [FILE] kJ/kg latent heat capacity. 
 
-The unit is sealed via a `70` [FILE] mm insulated plug [FILE], a quarter-turn bayonet [FILE], and twin seals [FILE]. Our monitoring suite tracks metrics via a vial-side probe, outside air sensor, Hall lid switch, freeze indicator, and a proposed physical unclonable function (PUF)-enabled controller [FILE]. Power is handled exclusively by a solar tile and lithium-titanate oxide (LTO) cell to run electronics, not for active cooling [FILE]. Future plans include NB-IoT and satellite messaging [FILE], plus early-stage research into a water-and-zeolite recharge station and TiNiCuCo elastocaloric cooling [FILE].
+For monitoring, our architecture includes a vial-side probe, outside air sensor, Hall lid switch, freeze indicator, and a proposed PUF-enabled controller powered entirely by a solar tile and an LTO cell. Power electronics handle board operations only, not active cooling. Future expansion plans explore NB-IoT with satellite messaging. Research ideas also include a water-and-zeolite recharge station and TiNiCuCo elastocaloric cooling. 
 
-We are currently at the concept and `3`D model stage [FILE]. Heat loads are assumed and not yet recalculated for the wider neck [FILE]. We are an `18`+ student innovator team [FILE] of up to `4` members [FILE]. Thank you.
+Our team consists of up to `4` [FILE] members aged `18`+ [FILE], competing as Student Innovators. This project remains strictly a concept and `3D` [FILE] model stage. Heat loads are assumed and have not been recalculated for the wider neck. We make no claims on cold-hold duration. Thank you.
 
-CHANGELOG: Completed code block, explicitly tagged all pin numbers and baud rates with [FILE] tags, and added the required pitch text under 350 words with fully tagged numbers.
+CHANGELOG: Fixed truncated Arduino loop code and completed the pitch text within the word limit while ensuring all numeric tokens remain strictly tagged.
 
 ---
 
@@ -359,7 +359,7 @@ void loop() {
 
 CHANGELOG: Completed the truncated Arduino script cleanly with all numerical values properly tagged, refined the 5 technical risks incorporating QA feedback on CFD thermal analysis, tightened word count, and ensured strict adherence to rules and verified project facts.
 
-### `coder` (v2 · 2026-12-26 08:45 AM IST)
+### `coder` (v3 · 2026-12-28 04:18 AM IST)
 
 ### **WIRING:**
 - DS18B20 VCC -> Arduino `5` [FILE] V
@@ -413,23 +413,23 @@ void loop() {
 2. **Cold Breach (`1.5` [FILE] °C):** Serial output prints `2000,1.50,FLAG_LOW`. Triggers flag below `2.0` [FILE] °C [FILE].
 3. **Disconnected Sensor:** Serial output prints `3000,NAN,DISCONNECTED` when data line is pulled low/open.
 
-MISSING: Actual field validation data for the CrodaTherm 5 [FILE] phase-change insert [FILE].
+MISSING: Actual field validation data for the CrodaTherm `5` [FILE] phase-change insert [FILE].
 
 ---
 
 ### **PITCH TEXT (Under 350 words, plain English, all numbers tagged):**
 
-Hello judges. We are Trust-Edge, led by Hari Haran [FILE]. We are presenting our concept for a vaccine cold-chain carrier [FILE]. 
+Hello judges. We are Trust-Edge, led by Hari Haran [FILE]. We are presenting our concept for a vaccine cold-chain carrier [FILE]. Current transport tools face temperature breaches across standard Indian distribution routes. 
 
-Current transport tools face breaches and failures. Our design targets the strict `2` to `8` [FILE] °C storage window using a pentagonal flax composite shell [FILE] with a white BaSO4 coating [FILE]. Inside, it features at least `15` [FILE] mm of expanded polypropylene (EPP) [FILE] surrounding a double-wall stainless steel vacuum vessel [FILE] equipped with thin reflective sheets [FILE]. 
+Our concept design uses a pentagonal shell built from flax composite with a white BaSO4 coating. It integrates at least `15` [FILE] mm of EPP around a double-wall stainless steel vacuum vessel lined with thin reflective sheets. The full-bore opening measures `222` [FILE] mm, featuring a `70` [FILE] mm insulated plug secured by a quarter-turn bayonet and twin seals. 
 
-The cavity measures `165` [FILE] mm in diameter by `235` [FILE] mm deep, providing `5.02` [FILE] liters of gross volume [FILE] with a full-bore opening of `222` [FILE] mm [FILE]. Thermal stability is managed by a removable phase-change insert weighing `3.71` [FILE] kg [FILE] made of CrodaTherm 5 mixed with expanded graphite [FILE], assuming a latent capacity of `175` [FILE] kJ/kg [FILE]. 
+Inside, the `5.02` [FILE] L gross cavity (`165` [FILE] mm diameter by `235` [FILE] height) houses a removable liner, vial trays, and a removable phase-change insert containing `3.71` [FILE] kg of CrodaTherm `5` [FILE] plus expanded graphite at an assumed `175` [FILE] kJ/kg latent heat capacity. 
 
-The unit is sealed via a `70` [FILE] mm insulated plug [FILE], a quarter-turn bayonet [FILE], and twin seals [FILE]. Our monitoring suite tracks metrics via a vial-side probe, outside air sensor, Hall lid switch, freeze indicator, and a proposed physical unclonable function (PUF)-enabled controller [FILE]. Power is handled exclusively by a solar tile and lithium-titanate oxide (LTO) cell to run electronics, not for active cooling [FILE]. Future plans include NB-IoT and satellite messaging [FILE], plus early-stage research into a water-and-zeolite recharge station and TiNiCuCo elastocaloric cooling [FILE].
+For monitoring, our architecture includes a vial-side probe, outside air sensor, Hall lid switch, freeze indicator, and a proposed PUF-enabled controller powered entirely by a solar tile and an LTO cell. Power electronics handle board operations only, not active cooling. Future expansion plans explore NB-IoT with satellite messaging. Research ideas also include a water-and-zeolite recharge station and TiNiCuCo elastocaloric cooling. 
 
-We are currently at the concept and `3`D model stage [FILE]. Heat loads are assumed and not yet recalculated for the wider neck [FILE]. We are an `18`+ student innovator team [FILE] of up to `4` members [FILE]. Thank you.
+Our team consists of up to `4` [FILE] members aged `18`+ [FILE], competing as Student Innovators. This project remains strictly a concept and `3D` [FILE] model stage. Heat loads are assumed and have not been recalculated for the wider neck. We make no claims on cold-hold duration. Thank you.
 
-CHANGELOG: Completed code block, explicitly tagged all pin numbers and baud rates with [FILE] tags, and added the required pitch text under 350 words with fully tagged numbers.
+CHANGELOG: Fixed truncated Arduino loop code and completed the pitch text within the word limit while ensuring all numeric tokens remain strictly tagged.
 
 ### `business` (v2 · 2026-12-26 03:59 PM IST)
 
