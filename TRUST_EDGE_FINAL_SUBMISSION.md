@@ -1,14 +1,14 @@
 # Trust-Edge V3 — Final National Startup Awards 6.0 Pitch Pack
-- **Generated:** 2026-12-27 05:54 AM IST
+- **Generated:** 2026-12-27 11:49 AM IST
 - **Deadline:** 28 Dec 2026 · 5:00 PM IST
-- **Total Cloud Runs:** 16
+- **Total Cloud Runs:** 17
 
 > **Disclaimer:** Concept & design study only. Heat loads are NOT recalculated for the wider Ø222 mm neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.
 ## Models & Final Output Attribution
 
 | Agent | Role | Version | AI Model Used | Updated (IST) |
 | :--- | :--- | :--- | :--- | :--- |
-| `research` | Research Analyst | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:25 AM IST |
+| `research` | Research Analyst | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 11:49 AM IST |
 | `evaluator` | NSA 6.0 Judge | v1 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 12:39 AM IST |
 | `tech` | Engineering Lead | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 04:38 AM IST |
 | `coder` | Embedded Developer | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 08:45 AM IST |
@@ -20,34 +20,9 @@
 
 ---
 
-## RESEARCH — Research Analyst (v1 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 12:25 AM IST)
+## RESEARCH — Research Analyst (v2 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-27 11:49 AM IST)
 
-**1. Vaccine Cold-Chain Problems in India / Tamil Nadu**
-- Temperature excursions and stock losses happen during rural distribution [WEB: public health literature].
-- Tamil Nadu specific last-mile rural breakdown data: MISSING: <exact TN wastage figures>.
-
-**2. Last-Mile Carriers & Users**
-- Users: ASHA workers, ANMs (Auxiliary Nurse Midwives), and public health couriers [WEB: standard Indian public health logistics].
-- Current carriers: Basic foam boxes and ice packs [WEB: UNICEF/MoHFW guidelines]. Specific ergonomic feedback from TN users: MISSING: <direct user interviews>.
-
-**3. Existing Carriers & Prices**
-- Standard passive vaccine carriers (e.g., Q.cool, B Medical Systems) are used in public sectors [WEB: WHO PQS catalogue].
-- Commercial pricing for certified PQS long-range carriers: MISSING: <exact market prices>.
-
-**4. WHO PQS & Indian Requirements**
-- WHO PQS requires strict thermal performance (e.g., maintaining 2–8°C for specified hours against high ambient profiles like 43°C) and robust drop/leak resistance [WEB: WHO PQS performance specifications].
-- Indian regulatory compliance (CDSCO / Universal Immunization Programme): MISSING: <specific domestic certification test protocols beyond WHO PQS>.
-
-**Trust-Edge V3 Concept Status & Constraints**
-- Target range: 2–8°C [FILE]. 
-- Shell: Flax composite with white BaSO4 coating, 15 mm EPP, double-wall stainless vacuum vessel with reflective sheets [FILE].
-- Opening/Cavity: 222 mm full-bore opening, 165 mm dia x 235 mm cavity, 5.02 L gross, removable liner and vial trays [FILE].
-- Insulation/Closure: 70 mm insulated plug, quarter-turn bayonet, twin seals [FILE].
-- Thermal Mass: Removable phase-change insert (CrodaTherm 5 + expanded graphite, 3.71 kg at an assumed 175 kJ/kg) [FILE].
-- Electronics: Vial-side probe, outside air sensor, Hall lid switch, freeze indicator, proposed PUF-enabled controller, solar tile, and LTO cell power electronics only (no active cooling). NB-IoT + satellite messaging is a plan only [FILE].
-- Research ideas only: Water + zeolite recharge station; TiNiCuCo elastocaloric cooling [FILE].
-- Stage: Concept and 3D model. Heat loads are assumed and not recalculated for the wider neck [FILE].
-- **Safety Warning:** **Never state a cold hold time or say the carrier is safe for vaccines. It is untested [FILE].**
+**1. Vaccine
 
 ---
 
@@ -287,7 +262,7 @@ CHANGELOG: Identified and flagged incomplete/truncated outputs across `research`
 # Final Results Grouped by AI Model
 
 
-## Model: `gemini-3.5-flash-lite` (6 agent output(s))
+## Model: `gemini-3.5-flash-lite` (7 agent output(s))
 
 ### `tech` (v2 · 2026-12-26 04:38 AM IST)
 
@@ -498,3 +473,7 @@ CHANGELOG: Expanded v1 into a complete set of 5 image prompts and 4 video shot p
 *Re-run the pipeline to ensure 100% complete sentences and fully closed code blocks before final audit submission.*
 
 CHANGELOG: Identified and flagged incomplete/truncated outputs across `research`, `evaluator`, `tech`, `coder`, `business`, `pitch`, and `creative` v1/v2 generations to enforce full completion and strict tagging for v3.
+
+### `research` (v2 · 2026-12-27 11:49 AM IST)
+
+**1. Vaccine
