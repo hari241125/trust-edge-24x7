@@ -1,7 +1,7 @@
 # Trust-Edge V3 — Final National Startup Awards 6.0 Pitch Pack
-- **Generated:** 2026-12-28 04:27 PM IST
+- **Generated:** 2026-12-29 02:55 AM IST
 - **Deadline:** 28 Dec 2026 · 5:00 PM IST
-- **Total Cloud Runs:** 22
+- **Total Cloud Runs:** 23
 
 > **Disclaimer:** Concept & design study only. Heat loads are NOT recalculated for the wider Ø222 mm neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.
 ## Models & Final Output Attribution
@@ -14,7 +14,7 @@
 | `coder` | Embedded Developer | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 04:18 AM IST |
 | `business` | Business & Finance | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 08:12 AM IST |
 | `pitch` | Pitch Lead | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 04:27 PM IST |
-| `creative` | Creative Director | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 02:09 AM IST |
+| `creative` | Creative Director | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-29 02:55 AM IST |
 | `qa` | QA & Security Auditor | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 05:54 AM IST |
 
 
@@ -287,30 +287,9 @@ CHANGELOG: Completed all 8 slides cleanly with proper file tags, fixed all previ
 
 ---
 
-## CREATIVE — Creative Director (v2 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-27 02:09 AM IST)
+## CREATIVE — Creative Director (v3 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-29 02:55 AM IST)
 
-As Creative Director for Trust-Edge, here are our refined visual prompts for the NSA 6.0 pitch prep on 29 Dec 2026. Every prompt includes our mandatory design tag to ensure absolute consistency across our concept renders.
-
-Mandatory design tag to be appended across all prompts: **white pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.**
-
-### Image Prompts
-
-1. **Hero shot:** Studio product render of the device isolated against a minimal light grey background [ESTIMATE: studio lighting setup]. Soft, diffused overhead lighting emphasizing the clean geometry. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-2. **Exploded view:** 3D CAD technical cross-section render detailing stacked layers: flax composite shell with white $\text{BaSO}_4$ coating, $15\text{ mm}$ EPP insulation [ESTIMATE: CAD model dimension], double-wall stainless steel vacuum vessel, and removable CrodaTherm 5 plus expanded graphite phase-change insert ($3.71\text{ kg}$) [FILE]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-3. **Rural health worker concept:** Stylized environmental 3D concept render of the carrier resting on a flat stone beside a rustic dirt pathway at early sunrise, communicating lightweight portability. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-4. **Vial trays close-up:** Macro product render looking directly into the $5.02\text{ L}$ gross cavity [FILE] ($165\text{ mm}$ diameter $\times$ $235\text{ mm}$ depth) [FILE], showing the removable interior liner, stacked vial trays, and an integrated vial-side sensor probe. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-5. **System diagram:** Clean isometric technical layout render displaying external electronics housing, solar tile integration on the top lid, and internal monitoring probe nodes connected via clean schematic leader lines. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-
----
-
-### Video Shot Prompts ($8\text{ seconds}$ each)
-
-1. **Shot 1 (360-degree product reveal):** Smooth orbital camera rotation around the product in a neutral white studio space, showcasing the geometry and top solar tile [ESTIMATE: $8\text{ s}$ camera orbit]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-2. **Shot 2 (Lid opening & bayonet mechanism):** Close-up macro shot of a handless, automated cutaway view showing the $70\text{ mm}$ insulated plug lifting via a smooth quarter-turn bayonet motion, revealing the interior cavity [ESTIMATE: $8\text{ s}$ mechanical motion]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-3. **Shot 3 (Layer assembly animation):** Exploded 3D animation coming together sequentially from outer flax shell to inner vacuum vessel and $3.71\text{ kg}$ [FILE] phase-change insert [ESTIMATE: $8\text{ s}$ assembly sequence]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-4. **Shot 4 (Field context transition):** Dynamic push-in camera movement shifting from a soft morning horizon background down to a crisp, detailed macro focus on the exterior recessed side grips and solar tile [ESTIMATE: $8\text{ s}$ push-in transition]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-
-CHANGELOG: Expanded v1 into a complete set of 5 image prompts and 4 video shot prompts with strict formatting, fully verified file measurements, and zero truncation.
+As Creative Director for Trust-Edge, here
 
 ---
 
@@ -543,30 +522,9 @@ CHANGELOG: Completed the business model, structured paying customer vs. end user
 
 CHANGELOG: Completed all 8 slides cleanly with proper file tags, fixed all previous cut-offs, refined the 3-minute script across team members, and kept the total word count under 350 words while adhering strictly to verified project facts.
 
-### `creative` (v2 · 2026-12-27 02:09 AM IST)
+### `creative` (v3 · 2026-12-29 02:55 AM IST)
 
-As Creative Director for Trust-Edge, here are our refined visual prompts for the NSA 6.0 pitch prep on 29 Dec 2026. Every prompt includes our mandatory design tag to ensure absolute consistency across our concept renders.
-
-Mandatory design tag to be appended across all prompts: **white pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.**
-
-### Image Prompts
-
-1. **Hero shot:** Studio product render of the device isolated against a minimal light grey background [ESTIMATE: studio lighting setup]. Soft, diffused overhead lighting emphasizing the clean geometry. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-2. **Exploded view:** 3D CAD technical cross-section render detailing stacked layers: flax composite shell with white $\text{BaSO}_4$ coating, $15\text{ mm}$ EPP insulation [ESTIMATE: CAD model dimension], double-wall stainless steel vacuum vessel, and removable CrodaTherm 5 plus expanded graphite phase-change insert ($3.71\text{ kg}$) [FILE]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-3. **Rural health worker concept:** Stylized environmental 3D concept render of the carrier resting on a flat stone beside a rustic dirt pathway at early sunrise, communicating lightweight portability. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-4. **Vial trays close-up:** Macro product render looking directly into the $5.02\text{ L}$ gross cavity [FILE] ($165\text{ mm}$ diameter $\times$ $235\text{ mm}$ depth) [FILE], showing the removable interior liner, stacked vial trays, and an integrated vial-side sensor probe. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-5. **System diagram:** Clean isometric technical layout render displaying external electronics housing, solar tile integration on the top lid, and internal monitoring probe nodes connected via clean schematic leader lines. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-
----
-
-### Video Shot Prompts ($8\text{ seconds}$ each)
-
-1. **Shot 1 (360-degree product reveal):** Smooth orbital camera rotation around the product in a neutral white studio space, showcasing the geometry and top solar tile [ESTIMATE: $8\text{ s}$ camera orbit]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-2. **Shot 2 (Lid opening & bayonet mechanism):** Close-up macro shot of a handless, automated cutaway view showing the $70\text{ mm}$ insulated plug lifting via a smooth quarter-turn bayonet motion, revealing the interior cavity [ESTIMATE: $8\text{ s}$ mechanical motion]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-3. **Shot 3 (Layer assembly animation):** Exploded 3D animation coming together sequentially from outer flax shell to inner vacuum vessel and $3.71\text{ kg}$ [FILE] phase-change insert [ESTIMATE: $8\text{ s}$ assembly sequence]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-4. **Shot 4 (Field context transition):** Dynamic push-in camera movement shifting from a soft morning horizon background down to a crisp, detailed macro focus on the exterior recessed side grips and solar tile [ESTIMATE: $8\text{ s}$ push-in transition]. White pentagonal carrier with rounded corners, dark rim and foot collars, solar tile on the lid, recessed side grips. No logos, no real people, no text inside images. Concept render.
-
-CHANGELOG: Expanded v1 into a complete set of 5 image prompts and 4 video shot prompts with strict formatting, fully verified file measurements, and zero truncation.
+As Creative Director for Trust-Edge, here
 
 ### `qa` (v2 · 2026-12-27 05:54 AM IST)
 
