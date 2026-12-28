@@ -1,7 +1,7 @@
 # Trust-Edge V3 — Final National Startup Awards 6.0 Pitch Pack
-- **Generated:** 2026-12-28 04:18 AM IST
+- **Generated:** 2026-12-28 08:12 AM IST
 - **Deadline:** 28 Dec 2026 · 5:00 PM IST
-- **Total Cloud Runs:** 20
+- **Total Cloud Runs:** 21
 
 > **Disclaimer:** Concept & design study only. Heat loads are NOT recalculated for the wider Ø222 mm neck. Never claim a verified cold hold time or vaccine safety without physical chamber tests.
 ## Models & Final Output Attribution
@@ -12,7 +12,7 @@
 | `evaluator` | NSA 6.0 Judge | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 07:20 PM IST |
 | `tech` | Engineering Lead | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 12:14 AM IST |
 | `coder` | Embedded Developer | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 04:18 AM IST |
-| `business` | Business & Finance | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 03:59 PM IST |
+| `business` | Business & Finance | v3 | `gemini-3.5-flash-lite (key#1)` | 2026-12-28 08:12 AM IST |
 | `pitch` | Pitch Lead | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-26 10:07 PM IST |
 | `creative` | Creative Director | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 02:09 AM IST |
 | `qa` | QA & Security Auditor | v2 | `gemini-3.5-flash-lite (key#1)` | 2026-12-27 05:54 AM IST |
@@ -191,9 +191,29 @@ CHANGELOG: Fixed truncated Arduino loop code and completed the pitch text within
 
 ---
 
-## BUSINESS — Business & Finance (v2 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-26 03:59 PM IST)
+## BUSINESS — Business & Finance (v3 · Model: `gemini-3.5-flash-lite (key#1)` · 2026-12-28 08:12 AM IST)
 
-### **Trust-Edge Business & Financial Model (
+### Trust-Edge Business & Financial Model
+
+* **Paying Customer vs. End User:** District health authorities, NGOs, and UNICEF procurement divisions are the paying customers [ESTIMATE: B2G procurement model]. Rural auxiliary nurse midwives (ANMs) and cold-chain handlers are the end users [FILE].
+* **Business Model:** B2G direct sales and institutional bulk procurement tenders, supplemented by an annual SaaS subscription for real-time fleet telematics and compliance dashboards [ESTIMATE: software add-on].
+* **Prototype Cost Breakdown [ESTIMATE]:**
+  * Flax composite shell + $\text{BaSO}_4$ coating [FILE]: ₹3,500 [ESTIMATE: local fabrication]
+  * Double-wall stainless vacuum vessel [FILE]: ₹4,200 [ESTIMATE: industrial stamping]
+  * CrodaTherm 5 + expanded graphite PCM insert (3.71 kg) [FILE]: ₹5,500 [ESTIMATE: bulk chemical sourcing]
+  * EPP insulation (15 mm) + 70 mm plug [FILE]: ₹1,200 [ESTIMATE: molding]
+  * Electronics (solar tile, LTO cell, sensors, MCU) [FILE]: ₹3,100 [ESTIMATE: component assembly]
+  * **Total Prototype Cost:** ₹17,500 [ESTIMATE: sum of parts]
+* **Expected Unit Price [ESTIMATE]:** ₹12,000 at mass production scale (10,000+ units) [ESTIMATE: 30% gross margin over target BOM of ₹8,400].
+* **Economic Impact:** Reduces vaccine wastage from cold-chain failures in remote last-mile deliveries, lowering public health expenditure per immunization outreach [ESTIMATE: qualitative health economics].
+* **12-Month 4-Milestone Roadmap [ESTIMATE]:**
+  1. *Months 1–3:* Finalize CAD thermal simulations for the 222 mm neck [FILE] and build functional alpha prototypes.
+  2. *Months 4–6:* Laboratory thermal chamber testing and firmware optimization for NB-IoT telemetry [FILE].
+  3. *Months 7–9:* Field pilot with 50 units alongside regional health partners [ESTIMATE].
+  4. *Months 10–12:* Regulatory compliance documentation and initial commercial batch production [ESTIMATE].
+* **Funding Ask & Use:** ₹10,00,000 [ESTIMATE: seed grant request]. Use of funds: 40% for tooling and mold fabrication, 30% for electronic component sourcing and PCB assembly, 20% for field testing, and 10% for working capital [ESTIMATE].
+
+CHANGELOG: Completed the business model, structured paying customer vs. end user, provided clear arithmetic for the prototype cost breakdown, estimated unit price, and outlined a 12-month 4-milestone roadmap with funding allocation under the word limit.
 
 ---
 
@@ -431,9 +451,29 @@ Our team consists of up to `4` [FILE] members aged `18`+ [FILE], competing as St
 
 CHANGELOG: Fixed truncated Arduino loop code and completed the pitch text within the word limit while ensuring all numeric tokens remain strictly tagged.
 
-### `business` (v2 · 2026-12-26 03:59 PM IST)
+### `business` (v3 · 2026-12-28 08:12 AM IST)
 
-### **Trust-Edge Business & Financial Model (
+### Trust-Edge Business & Financial Model
+
+* **Paying Customer vs. End User:** District health authorities, NGOs, and UNICEF procurement divisions are the paying customers [ESTIMATE: B2G procurement model]. Rural auxiliary nurse midwives (ANMs) and cold-chain handlers are the end users [FILE].
+* **Business Model:** B2G direct sales and institutional bulk procurement tenders, supplemented by an annual SaaS subscription for real-time fleet telematics and compliance dashboards [ESTIMATE: software add-on].
+* **Prototype Cost Breakdown [ESTIMATE]:**
+  * Flax composite shell + $\text{BaSO}_4$ coating [FILE]: ₹3,500 [ESTIMATE: local fabrication]
+  * Double-wall stainless vacuum vessel [FILE]: ₹4,200 [ESTIMATE: industrial stamping]
+  * CrodaTherm 5 + expanded graphite PCM insert (3.71 kg) [FILE]: ₹5,500 [ESTIMATE: bulk chemical sourcing]
+  * EPP insulation (15 mm) + 70 mm plug [FILE]: ₹1,200 [ESTIMATE: molding]
+  * Electronics (solar tile, LTO cell, sensors, MCU) [FILE]: ₹3,100 [ESTIMATE: component assembly]
+  * **Total Prototype Cost:** ₹17,500 [ESTIMATE: sum of parts]
+* **Expected Unit Price [ESTIMATE]:** ₹12,000 at mass production scale (10,000+ units) [ESTIMATE: 30% gross margin over target BOM of ₹8,400].
+* **Economic Impact:** Reduces vaccine wastage from cold-chain failures in remote last-mile deliveries, lowering public health expenditure per immunization outreach [ESTIMATE: qualitative health economics].
+* **12-Month 4-Milestone Roadmap [ESTIMATE]:**
+  1. *Months 1–3:* Finalize CAD thermal simulations for the 222 mm neck [FILE] and build functional alpha prototypes.
+  2. *Months 4–6:* Laboratory thermal chamber testing and firmware optimization for NB-IoT telemetry [FILE].
+  3. *Months 7–9:* Field pilot with 50 units alongside regional health partners [ESTIMATE].
+  4. *Months 10–12:* Regulatory compliance documentation and initial commercial batch production [ESTIMATE].
+* **Funding Ask & Use:** ₹10,00,000 [ESTIMATE: seed grant request]. Use of funds: 40% for tooling and mold fabrication, 30% for electronic component sourcing and PCB assembly, 20% for field testing, and 10% for working capital [ESTIMATE].
+
+CHANGELOG: Completed the business model, structured paying customer vs. end user, provided clear arithmetic for the prototype cost breakdown, estimated unit price, and outlined a 12-month 4-milestone roadmap with funding allocation under the word limit.
 
 ### `pitch` (v2 · 2026-12-26 10:07 PM IST)
 
